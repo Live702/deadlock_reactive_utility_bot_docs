@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-21.54
+**Updated:** 2026.12.03-21.56
 **Purpose:** Explain perception, reactive utility and the meta within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -234,13 +234,13 @@ adjusted challenger = raw score × 3 / (3 + 0.8)
 
 ## Weaknesses and gaps
 
-**Map-wide priorities were unreliable.** Bots sometimes failed to defend the base and wandered during teamfights. These were problems with choosing and committing to useful work at the scale of the match.
+- **Map-wide priorities were unreliable.** Bots sometimes failed to defend the base and wandered during teamfights. These were problems with choosing and committing to useful work at the scale of the match.
 
-**The scoring weights still needed tuning.** A weight controls how strongly a consideration affects an action’s score. Bots sometimes stood under tower fire and absorbed damage—often called *facetanking*—rather than responding sensibly to the danger. The observed play showed that the balance between opportunity and risk still needed work.
+- **The scoring weights still needed tuning.** A weight controls how strongly a consideration affects an action’s score. Bots sometimes stood under tower fire and absorbed damage—often called *facetanking*—rather than responding sensibly to the danger. The observed play showed that the balance between opportunity and risk still needed work.
 
-**There was little, if any, useful farming.** Following a wave or engaging a camp did not consistently turn into collecting resources. The side-camp attempt illustrates the gap: starting the encounter worked, but finishing it did not.
+- **There was little, if any, useful farming.** Following a wave or engaging a camp did not consistently turn into collecting resources. The side-camp attempt illustrates the gap: starting the encounter worked, but finishing it did not.
 
-Pathing problems and interference from Valve’s own bot decisions held back the result. A poor choice and a failed attempt to execute a useful choice needed different fixes.
+- Pathing problems and interference from Valve’s own bot decisions held back the result. A poor choice and a failed attempt to execute a useful choice needed different fixes.
 
 ## Perception version map
 
