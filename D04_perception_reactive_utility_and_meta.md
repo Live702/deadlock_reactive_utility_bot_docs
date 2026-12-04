@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-21.51
+**Updated:** 2026.12.03-21.54
 **Purpose:** Explain perception, reactive utility and the meta within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -183,10 +183,10 @@ First consider the enemy at half health: 500 of an assumed maximum of 1,000. The
 | Contact factor | `min(1, 3 / 4.807692)` | 0.624 |
 | Incoming-health cost | `3 × min(1, (50 / 1,000) × 3)` | 0.45 |
 | Modeled chance of dying | `min(1, 50 × 4.807692 / 1,000) × (1 − 0.941176)` | 0.014140 |
-| Death cost in the shared score unit | `1.05 × 0.014140 × 666.666667 / (1 + 4.807692)` | 1.704324 |
+| Death cost in the shared score unit | `1.05 × 0.014140 × 666.67 / (1 + 4.807692)` | 1.704324 |
 | Final fight score | `44.028827 × 0.624 − 0.45 − 1.704324` | **25.320** |
 
-At five minutes, the code’s estimated hero bounty is 450 souls, and its two-participant reward share is 0.575. Its modeled death loss is `450 + 16.25 × (200 / 15) = 666.666667` souls: the bot’s bounty plus missed farming during the estimated respawn. Those bounty, damage, contact and respawn estimates are part of the model and are exposed for tuning.
+At five minutes, the code’s estimated hero bounty is 450 souls, and its two-participant reward share is 0.575. Its modeled death loss is `450 + 16.25 × (200 / 15) = 666.67` souls: the bot’s bounty plus missed farming during the estimated respawn. Those bounty, damage, contact and respawn estimates are part of the model and are exposed for tuning.
 
 Repeating the calculation with only enemy health changed gives:
 
