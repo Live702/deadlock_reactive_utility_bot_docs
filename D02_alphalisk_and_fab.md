@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-21.19
+**Updated:** 2026.12.03-21.47
 **Purpose:** Explain Alphalisk and FAB, the project record types, and ten engineering records to begin with.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -33,7 +33,7 @@ The attending developer intentionally narrowed the later baseline to **6v6 Infer
 
 An **instance** is an agent conversation with a durable identity that can be resumed. A **workspace** is the named set of instances working together on an effort, with a coordinating driver and a shared mailbox. The project used that arrangement to keep conversation, implementation, research and review moving together.
 
-![The Deadlock bot workspace team map: USER, conversation front N3, coordinator N1, reviewer N2, measurement agent N9 and implementation and research instances N4 to N8](diagrams/historical-workspace-team-map.png)
+[![The Deadlock bot workspace team map: USER, conversation front N3, coordinator N1, reviewer N2, measurement agent N9 and implementation and research instances N4 to N8](diagrams/historical-workspace-team-map.svg)](diagrams/historical-workspace-team-map.svg)
 
 This map records the team arrangement on **27 November**. N3 handled conversation with the attending developer; N1 coordinated the work; N2 reviewed candidates and evidence; N9 measured the results. N4–N8 implemented and researched the bot. The dashed links identify earlier agents retained for advice. It explains the project’s working arrangement at that stage; instance availability is checked separately when resuming work.
 
@@ -51,7 +51,7 @@ An agent uses those records to find its role and collaborators, then follows the
 
 The diagram below connects the framework’s work and review flows to the bot project. It shows the responsible instances and the Markdown records used at each step. A **ticket** states one checkable need; a **sprint** groups assigned work and records its decisions, progress and review.
 
-![Alphalisk project workflow showing workspace and instance registries, mailbox coordination, user intent, research and design, ticket and sprint scope, implementation, game testing, user feedback, independent review, records and correction loops](diagrams/alphalisk-project-design-flow.svg)
+[![Alphalisk project workflow showing workspace and instance registries, mailbox coordination, user intent, research and design, ticket and sprint scope, implementation, game testing, user feedback, independent review, records and correction loops](diagrams/alphalisk-project-design-flow.svg)](diagrams/alphalisk-project-design-flow.svg)
 
 The attending developer supplies the intended behavior and observations from testing. N1 turns that into scoped work, with research used to understand the problem and specifications used to make the required behavior precise. The implementing instance builds a candidate and checks it. A game experiment then connects that candidate and its configuration to observed behavior.
 
@@ -63,40 +63,40 @@ A run’s logs and replay are evidence artifacts. Its Markdown records describe 
 
 ## Record types used in this project
 
-The original bot records and the supplied setup programs use the types below. Each example is a file from this project. In timestamped filenames, the type follows the timestamp; tickets and sprint records use their own filenames.
+The original bot records and the supplied setup programs use the types below. In timestamped filenames, the type follows the timestamp; tickets and sprint records use their own filenames.
 
-| Type | Project use | Example file |
-|---|---|---|
-| `user-thinking` | The attending developer’s intended behavior and design clarifications. | <code>2026.11.24-18.34_user-thinking_deadlock-bot-project.md</code> |
-| `research` | Investigations of game behavior, interfaces and controller performance. | <code>2026.11.24-19.02_research_dota-bot-scripting-reference.md</code> |
-| `reference` | Technical designs and lookup information used during implementation. | <code>2026.11.26-17.39_reference_csharp-modular-design.md</code> |
-| `plan` | Implementation steps and the checks intended to verify them. | <code>2026.11.26-17.39_plan_modular-bot-implementation.md</code> |
-| `spec` | Precise behavior, module contracts and interfaces. | <code>architecture/2026.11.26-04.46_spec_side-camp-utility-and-survival.md</code> |
-| `helper` | Working notes, checklists and supporting lookups. | <code>2026.11.24-18.46_helper_deadlock-bot-glossary.md</code> |
-| `env` | Tooling and runtime configuration recorded during the project. | <code>2026.11.26-00.27_env_native-tracing-tools.md</code> |
-| `session` | Implementation state and the information needed to resume it. | <code>2026.11.26-18.39_session_step1-contracts-host.md</code> |
-| `program` | Reusable setup and reproduction procedures for the attending developer’s LLM. | <code>2026-12-03-21-00_program_open-project-documentation.md</code> |
-| `index` | An entry point to the records for a particular effort. | <code>00_README.md</code> |
-| `missive` | A project assignment or technical instruction exchanged between agents. | <code>2026.11.30-05.29_missive_n1_replica-control-push.md</code> |
-| `ticket` | One implementation or investigation task and its status. | <code>doing/028_integrated-combat-farm-loop.md</code> |
-| `sprint` | A group of project tasks, its goals and progress. | <code>sprints/01_sprint.md</code> |
+| Type | Project use |
+|---|---|
+| `user-thinking` | The attending developer’s intended behavior and design clarifications. |
+| `research` | Investigations of game behavior, interfaces and controller performance. |
+| `reference` | Technical designs and lookup information used during implementation. |
+| `plan` | Implementation steps and the checks intended to verify them. |
+| `spec` | Precise behavior, module contracts and interfaces. |
+| `helper` | Working notes, checklists and supporting lookups. |
+| `env` | Tooling and runtime configuration recorded during the project. |
+| `session` | Implementation state and the information needed to resume it. |
+| `program` | Reusable setup and reproduction procedures for the attending developer’s LLM. |
+| `index` | An entry point to the records for a particular effort. |
+| `missive` | A project assignment or technical instruction exchanged between agents. |
+| `ticket` | One implementation or investigation task and its status. |
+| `sprint` | A group of project tasks, its goals and progress. |
 
 The full file-by-file inventory, including less common record labels, is in [R1](reference/R1_deadlock_bot_markdown_manifest.md).
 
 ## Ten project files to start with
 
-These original records give the attending developer the intent, architecture and most consequential implementation findings. Paths are relative to the original development workspace.
+These original records give the attending developer the intent, architecture and most consequential implementation findings.
 
 | File | Start here for |
 |---|---|
 | `2026.11.25-20.32_user-thinking_why-reactive-utility.md` | Why reactive utility was chosen. |
 | `2026.11.27-14.42_user-thinking_deadlock-phase-meta-fab.md` | The intended game flow and phase behavior. |
 | `2026.11.26-17.35_user-thinking_modular-bot-architecture.md` | The boundaries between perception, decisions, movement and aim. |
-| `2026.11.25-20.37_effort_reactive-utility-architecture/architecture/2026.11.25-21.20_reference_reactive-utility-architecture-v2.md` | The concrete reactive utility architecture. |
+| `2026.11.25-21.20_reference_reactive-utility-architecture-v2.md` | The concrete reactive utility architecture. |
 | `2026.11.26-17.40_plan_modular-bot-refactor.md` | The staged plan for moving onto those module boundaries. |
 | `2026.11.26-01.42_research_run6-combat-admission-diagnosis.md` | Why nearby enemies were missing from combat candidates. |
 | `2026.11.26-18.13_research_utility-input-coverage-runs43-48.md` | Which decision inputs were available for replay and tuning. |
-| `2026.11.25-23.37_effort_native-bot-reuse/2026.11.28-04.16_research_valve-movement-zipline-aim-fire-6882.md` | The native movement and aim mechanisms investigated for reuse. |
+| `2026.11.28-04.16_research_valve-movement-zipline-aim-fire-6882.md` | The native movement and aim mechanisms investigated for reuse. |
 | `2026.11.28-12.52_user-thinking_valve-brain-replica.md` | The intended faithful reconstruction and comparison work. |
 | `2026.11.30-13.58_user-thinking_valve-code-yes-brain-benchmark-only.md` | The intended boundary between Valve execution and autonomous decisions. |
 

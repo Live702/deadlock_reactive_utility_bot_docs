@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-19.45
+**Updated:** 2026.12.03-21.47
 **Purpose:** Explain movement controller: versions and results within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -42,7 +42,7 @@ The later integration disabled the game's AI switches, but it did not stop the b
 
 
 
-![Historical custom and delegated movement arrangements](diagrams/historical-movement-paths.svg)
+[![Historical custom and delegated movement arrangements](diagrams/historical-movement-paths.svg)](diagrams/historical-movement-paths.svg)
 
 Our route follower could walk bots down a lane, advance through waypoints, slow near a destination and stop on arrival.
 

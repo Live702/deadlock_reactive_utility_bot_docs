@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-19.45
+**Updated:** 2026.12.03-21.47
 **Purpose:** Explain how our code reaches the game within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -36,7 +36,7 @@ Deadworks provides both lower-level input access and higher-level orders. A high
 
 A **process** is the operating-system container in which the server runs. All loaded code shares its virtual address space. **Native code** is compiled machine code; **managed code** runs under .NET’s managed-memory rules. A C# loader can load and call a native C++ library in the same process. Their objects still have different layout and lifetime rules.
 
-![Historical containment and named interfaces, run 183 on build 6883](diagrams/historical-run183-containment-interfaces.svg)
+[![Historical containment and named interfaces, run 183 on build 6883](diagrams/historical-run183-containment-interfaces.svg)](diagrams/historical-run183-containment-interfaces.svg)
 
 This figure describes the historical managed-plugin configuration. The later native adapter is an additional library in that same process. [Full-size figure](diagrams/historical-run183-containment-interfaces.svg).
 

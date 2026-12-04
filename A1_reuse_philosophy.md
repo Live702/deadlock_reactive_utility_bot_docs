@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-19.45
+**Updated:** 2026.12.03-21.47
 **Purpose:** Explain appendix: reuse philosophy within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -43,7 +43,7 @@ The selected reconstruction direction puts the relevant state and calculations i
 
 ## The intended module boundary
 
-![Perception, decisions and execution adapters as separate responsibilities](diagrams/intended-modular-architecture.svg)
+[![Perception, decisions and execution adapters as separate responsibilities](diagrams/intended-modular-architecture.svg)](diagrams/intended-modular-architecture.svg)
 
 Perception reports what is observed and what execution can currently do. Reactive utility compares the available actions. Movement and aim carry out the chosen intent and report progress or outcomes. This boundary allows an execution implementation to be investigated without silently changing the decision model.
 

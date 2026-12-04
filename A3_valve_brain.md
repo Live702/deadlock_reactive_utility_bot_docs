@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-18.00
+**Updated:** 2026.12.03-21.47
 **Purpose:** Explain appendix: valve’s brain and the replica within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -28,7 +28,7 @@ Valve’s bot brain combines several responsibilities. It gathers conditions, ch
 
 A **condition** is a fact relevant to the current behavior, such as being silenced or able to use a zipline. A **schedule** is an ordered group of tasks for an activity. A task can request a path, wait for travel or perform another step. The **scheduler** advances those tasks and selects another schedule when the current one ends, fails or is interrupted.
 
-![Valve brain decisions, tasks and their execution dependencies](diagrams/valve-brain-task-cycle.svg)
+[![Valve brain decisions, tasks and their execution dependencies](diagrams/valve-brain-task-cycle.svg)](diagrams/valve-brain-task-cycle.svg)
 
 The candidate reading describes schedule selection as an ordered, first-matching rule ladder. That differs from reactive utility, where available actions compete through scores. Both need state and observations, but they choose behavior differently.
 

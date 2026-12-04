@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-19.45
+**Updated:** 2026.12.03-21.47
 **Purpose:** Explain aim controller: versions and results within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -46,7 +46,7 @@ The first custom controller designed its own aim and sight checks. **Option B** 
 
 
 
-![The direct native call and the separate reconstruction path](diagrams/native-bridge-and-reconstruction.svg)
+[![The direct native call and the separate reconstruction path](diagrams/native-bridge-and-reconstruction.svg)](diagrams/native-bridge-and-reconstruction.svg)
 
 ## Where the work got to
 

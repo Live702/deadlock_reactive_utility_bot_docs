@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-21.23
+**Updated:** 2026.12.03-21.47
 **Purpose:** Explain perception, reactive utility and the meta within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -32,7 +32,7 @@ The retained model distinguishes a raw diagnostic snapshot from a policy input. 
 
 Diagnostics also recorded reactive utility calculations, candidate scores and the selected action. The captured detail varied by build and enabled settings.
 
-![Game observations feed perception and reactive utility; diagnostic logs capture server snapshots, utility calculations and scores, and execution results](diagrams/perception-inputs.svg)
+[![Game observations feed perception and reactive utility; diagnostic logs capture server snapshots, utility calculations and scores, and execution results](diagrams/perception-inputs.svg)](diagrams/perception-inputs.svg)
 
 The modular contracts also carry observations about the bot itself, public map geometry, range and route assessments, and movement, aim and combat outcomes. The shared `ObservationSnapshot` groups those messages; some historical code still used the legacy model alongside these contracts.
 
@@ -118,7 +118,7 @@ The decision cycle has four parts:
 3. **Compare.** Score the candidates with the shared model, accounting for their value, travel and danger. The meta's stated preferences must be reflected in those comparisons.
 4. **Act and reconsider.** Send the chosen intent to movement, aim and other execution modules. Revisit it as conditions change, while preserving enough state to continue useful work and avoid **oscillation**, repeated unnecessary switching between actions or positions.
 
-![How candidates, scores, execution and new observations form the utility decision cycle](diagrams/reactive-utility-selection-cycle.svg)
+[![How candidates, scores, execution and new observations form the utility decision cycle](diagrams/reactive-utility-selection-cycle.svg)](diagrams/reactive-utility-selection-cycle.svg)
 
 The scoring changed during development. Early versions combined weighted estimates of position, health and opportunity with costs for danger, travel and switching actions. A later model compared activities using expected reward per time committed:
 
