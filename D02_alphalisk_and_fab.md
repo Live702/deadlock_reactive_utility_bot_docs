@@ -67,21 +67,9 @@ These labels identify the project records that carry the work between people, in
 | `edex` | An index explaining what each entry contributes, including the bundle’s hook map. |
 | `program` | The LLM runbooks included with this bundle. |
 
-### Three flow drafts for review
+### Development flow
 
-#### 1. N3
-
-[![Draft 1, N3: dialogue and research build shared knowledge; intent becomes tickets and sprints; developer review refines requirements or leads to an audit of completion](diagrams/alphalisk-flow-draft-1-n3.svg)](diagrams/alphalisk-flow-draft-1-n3.svg)
-
-#### 2. N1
-
-N1’s draft, with connector adjustments by N3.
-
-[![Draft 2, N1: Alphalisk dialogue, center of excellence, MVP, commander’s intent, ARCH ticket pool, sprints and developer review](diagrams/alphalisk-flow-draft-2-n1.svg)](diagrams/alphalisk-flow-draft-2-n1.svg)
-
-#### 3. N2
-
-[![Draft 3, N2: people, instances, persistent knowledge and work tracking shown in connected lanes, with review and completion feedback](diagrams/alphalisk-flow-draft-3-n2.svg)](diagrams/alphalisk-flow-draft-3-n2.svg)
+[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-flow-draft-3-n2.svg)](diagrams/alphalisk-flow-draft-3-n2.svg)
 
 ### Applying the flow to the bot
 
