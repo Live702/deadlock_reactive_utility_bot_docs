@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-22.35
+**Updated:** 2026.12.03-23.27
 **Purpose:** Explain Alphalisk and FAB, the project record types, and ten engineering records to begin with.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -74,6 +74,8 @@ These labels identify the project records that carry the work between people, in
 [![Draft 1, N3: dialogue and research build shared knowledge; intent becomes tickets and sprints; developer review refines requirements or leads to an audit of completion](diagrams/alphalisk-flow-draft-1-n3.svg)](diagrams/alphalisk-flow-draft-1-n3.svg)
 
 #### 2. N1
+
+N1’s draft, with connector adjustments by N3.
 
 [![Draft 2, N1: Alphalisk dialogue, center of excellence, MVP, commander’s intent, ARCH ticket pool, sprints and developer review](diagrams/alphalisk-flow-draft-2-n1.svg)](diagrams/alphalisk-flow-draft-2-n1.svg)
 
