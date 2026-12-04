@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-21.47
+**Updated:** 2026.12.03-21.51
 **Purpose:** Explain perception, reactive utility and the meta within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -44,13 +44,17 @@ These details mattered in play: nearby troopers could appear in raw observations
 
 ## The meta flow
 
-The **meta** is the project’s written model of intended play. It describes what the bot should consider during laning, roaming and ending. The tree below preserves the compact phase model used in the project.
+The attending developer created the FAB flow below as an **ad hoc starting point for how the bot should move through a game**. It brings their initial model of useful play into one readable outline: recognize the match phase, assess where it is safe, and consider the activities that make sense in that situation. This project calls that model the **meta**.
+
+Writing the model in FAB made it possible to discuss the intended behavior before translating it into candidate actions and utility scores. It gave implementation and play testing a shared starting point, with its priorities and assumptions available for refinement as the bot developed.
 
 ### Game terms in the flow
 
 A **lane** is a route through the map; a **wave** is a group of lane troopers. **Souls** are the resource used for purchases; denying souls prevents the opposing team from collecting them. A **camp** is a neutral-enemy group that can be killed for resources. **Ganking** means engaging an enemy who is unaware of your presence or is not expecting your participation in the fight; **split pushing** means applying pressure on a different lane while attention is elsewhere.
 
 The source's lane-defense sequence is **Guardian**, **Walker**, then **T3**, its shorthand for tier-three lane/base defenses. **Shrines** and the **Patron** are shared base objectives, with the Patron the final objective. **Mid Boss** is a neutral team objective, and the **Urn** is a carry-and-deliver objective. **Sinners** is a resource label preserved from the source whose exact object was not conclusively identified in that record.
+
+Read the outline as three connected questions: which phase am I in, where is safe, and which actions should I consider now?
 
 ```
 Which phase am I in?
