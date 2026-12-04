@@ -117,7 +117,36 @@ The latest completed control run was **183**; **182** had the fuller scoring rev
 
 A proposed hook to skip the brain’s update and maintain enough task state for direct native movement was studied, then dropped when the project chose the C++ reconstruction direction. It was not built as a completed brain-off movement path.
 
-## Navigation
+## Hooks
 
-1. [Previous: Appendix: decompilation](A2_decompilation.md)
-2. [Contents](D00_00_README.md)
+Copy a prompt into your LLM with this bundle available to it. Each one hooks a runbook in the `.super` folder, and pasting it authorizes what that runbook lists; the stop points are described on [D01](D01_overview.md#ask-your-llm-to-get-started).
+
+**Reproduce a run from the table**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_reproduce-a-historical-run.md in the .super folder of these docs, for the run I name from the A3 run table.
+```
+
+**Look at Valve's decisions in a match**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_review-a-match-replay.md in the .super folder of these docs. Show me the N5_NATIVE_BRAIN_OBSERVE rows for the window around each note.
+```
+
+**Observe Valve's brain in a new match**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_run-a-match.md in the .super folder of these docs. Run the REF kind so the replica observes Valve's brain, with my chosen length.
+```
+
+**Check a decoded rule against the code**
+
+```text
+Pick the rule on A3 that I name, find the code that implements it under the ValveReplica folder, and tell me which offline tests cover it and whether any live run showed it.
+```
+
+**Port the brain reads to a new build**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_port-to-a-new-game-build.md in the .super folder of these docs. Report which of the brain's field reads would be refused on my build.
+```

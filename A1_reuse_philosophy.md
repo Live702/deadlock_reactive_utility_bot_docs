@@ -65,8 +65,24 @@ Start with the behavior or module being investigated. Its version map locates th
 
 The overall bot remains unfinished. The retained code and observations make the useful pieces, failed approaches and next uncertainties available to the attending developer without restarting the earlier investigations from nothing.
 
-## Navigation
+## Hooks
 
-1. [Previous: Movement controller: versions and results](D06_movement_controller.md)
-2. [Contents](D00_00_README.md)
-3. [Next: Appendix: decompilation](A2_decompilation.md)
+Copy a prompt into your LLM with this bundle available to it. Each one hooks a runbook in the `.super` folder, and pasting it authorizes what that runbook lists; the stop points are described on [D01](D01_overview.md#ask-your-llm-to-get-started).
+
+**Apply the reuse rule to a change**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_change-a-module.md in the .super folder of these docs. I want to change [module]. Before writing new code, check D03 and the code map for an existing interface or Valve routine that already does it, and tell me what you found.
+```
+
+**See reuse working**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_reproduce-a-historical-run.md in the .super folder of these docs. Use run 187, which observes Valve's own bots, and show how it reuses Valve's behavior instead of rewriting it.
+```
+
+**Check reuse against a new build**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_port-to-a-new-game-build.md in the .super folder of these docs. Tell me which parts of the bot reuse Valve's code by address or layout and would break on a new build.
+```

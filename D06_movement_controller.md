@@ -16,7 +16,7 @@ RM.prov.grounding: Existing project documentation, retained bot/code-r2 source a
 
 ## Recap
 
-**Deadworks** is the server plugin framework. **Native code** is compiled machine code. A **scheduler** advances task sequences called schedules.
+**Deadworks** is the server plugin framework. **Native code** is compiled machine code. A **scheduler** advances task sequences called schedules. **HMC** is our homebrew movement controller, written for this project. **NVMC** is the native Valve movement controller, the movement code in Valve's own bots, which we drive by sending it goals. Amber and Sapphire are the two teams in the test matches; where a result compares the controllers, it is stated as HMC against NVMC.
 
 Reactive utility selects the destination. A player input command carries view angles, forward and sideways movement, and buttons. Valve’s navigation and its autonomous decisions are different responsibilities, although historical calls often entered both.
 
@@ -80,21 +80,21 @@ The work therefore shifted toward reusing or faithfully reconstructing Valve’s
 |---|---|---|
 | 5 | Ran for about nine minutes and exited cleanly. The run register carries a team report of a user judgment that the combined bot looked lifelike (**SUPPORTED**). | A promising early hybrid, but the judgment does not isolate movement quality and no comparable movement score is recorded. |
 | 7d | Across its six seats, bots stood still for roughly five to seven minutes of an eight-minute window. All six fired. | The route/follower candidate was not practically mobile enough. Its causes included holding and input-delivery failures. |
-| 11 versus 12 | Amber still spent about half or more of each eight-minute window stationary. Sapphire's Valve-controlled movement recorded no stationary time under the report's metric. | Near-goal holding remained even after changes intended to make the bot leave unproductive positions. |
+| 11 versus 12 | The HMC (Amber team) still spent about half or more of each eight-minute window stationary. The NVMC (Sapphire team) recorded no stationary time under the report's metric. | Near-goal holding remained even after changes intended to make the bot leave unproductive positions. |
 | 12, exit condition | The new condition for leaving a held position never fired in the observed sample. | The test does not establish whether that condition would fix the intended case. |
-| 13a–40 | Orders went through Valve's movement. | These runs tested our choice and delivery of goals, not the custom movement executor. |
+| 13a–40 | Orders went through the NVMC. | These runs tested our choice and delivery of goals, not the HMC. |
 | 43–48 | About 85,000 completed decisions were recorded, but none included all inputs needed to replay the decision. | Final scores could be inspected; complete decision reproduction and tuning from those records remained limited. |
 | 8 and 56 | The attending developer observed stalling and hopping during play (**Attending developer judged**). | Input ownership and goal progress needed investigation alongside route following. |
 | 57 versus 65 | Recorded hold hops fell from 71 to none after a hold-only mantle-input block. | A useful input-ownership finding. The builds differed in other ways too, so the comparison does not isolate the block as the sole cause. |
 | 67 | Tested an exit from repeatedly selecting the position already held. | Its quantitative outcome is **UNKNOWN** in the evidence assembled here. |
 | 71 | One lane stood still for about six minutes after no acceptable path segment was found. | A failed route needs an explicit response; zero movement can otherwise persist. |
-| 74 | Added fallback to Valve movement when our path segment was missing; exited cleanly. | The configuration acquired a native-path dependency. A clean exit alone does not show the stall frequency improved. |
-| Selected runs 60–75 | Ten games ended normally with Valve movement on both teams. | Existing movement supported progression through a match; these were not custom-controller wins. |
+| 74 | Added fallback to the NVMC when our path segment was missing; exited cleanly. | The configuration acquired a native-path dependency. A clean exit alone does not show the stall frequency improved. |
+| Selected runs 60–75 | Ten games ended normally with the NVMC on both teams. | The NVMC supported progression through a match; these were not HMC wins. |
 | 109, 125, 127, 130, 133 | Five later 6v6 games reached the game's normal ending. | The combined integration could complete matches, while still using Valve paths and scheduler machinery. |
 | 118 | About one fifth of bot time was recorded as stuck. | Recovery quality varied substantially between versions. |
 | 134 | The staged demonstration stopped with an error before game end. | Its clocks disagree in the source records; see the duration note below. |
 
-The early speed comparisons and the later match completions answer different questions. The former expose movement weaknesses over short windows; the latter establish that a larger integration could reach an ending. Neither provides a controlled, end-to-end demonstration that the custom executor matched Valve's movement.
+The early speed comparisons and the later match completions answer different questions. The former expose movement weaknesses over short windows; the latter establish that a larger integration could reach an ending. Neither provides a controlled, end-to-end demonstration that the HMC matched the NVMC.
 
 | Later run | Movement configuration | Result |
 |---|---|---|
@@ -123,17 +123,17 @@ The report defines "stationary" as horizontal displacement within one world unit
 
 Sapphire 6 traveled only about 330 world units in total. The frame-cost report also exceeded the team's allotted time for a simulation step: about 35 milliseconds against a roughly 16-millisecond allowance. That allowance was an engineering check, not the user's criterion for lifelike play.
 
-### Custom Amber movement: runs 11 and 12
+### HMC movement: runs 11 and 12
 
 Each observation window was eight minutes. Stationary time remained substantial even when the bot was near its current destination.
 
-| Amber seat | Stationary time, run 11 | Stationary time, run 12 | Average speed, run 11 | Average speed, run 12 |
+| HMC seat (Amber team) | Stationary time, run 11 | Stationary time, run 12 | Average speed, run 11 | Average speed, run 12 |
 |---|---:|---:|---:|---:|
 | 1 | 263 seconds | 244 seconds | 94 units/second | 101 units/second |
 | 4 | 252 seconds | 247 seconds | 104 units/second | 97 units/second |
 | 6 | 293 seconds | 288 seconds | 72 units/second | 77 units/second |
 
-A separate pure-Valve reference, called "Native C" in the reports, recorded roughly 360–390 world units/second on two Amber seats. Different runs and seatings make that a sense of scale rather than a controlled speed comparison. The record contains no matched custom-versus-Valve result establishing equivalent movement quality.
+A separate NVMC-only reference, called "Native C" in the reports, recorded roughly 360–390 world units/second on two seats. Different runs and seatings make that a sense of scale rather than a controlled speed comparison. The record contains no matched HMC-versus-NVMC result establishing equivalent movement quality.
 
 ### Holding, recovery and traversal
 
@@ -199,8 +199,36 @@ The test projects target .NET 10 and run Python extraction checks during their b
 
 The reconstructed movement implementation is in `native/botcore/src/reconstructed_movement.cpp` on `n1/move-reconstruct`, alongside `movement_compare.cpp` and `movement_reader.cpp`. Run 187 observed Valve-controlled bots; it did not deploy that copy as the full movement controller for a team.
 
-## Navigation
+## Hooks
 
-1. [Previous: Aim controller: versions and results](D05_aim_controller.md)
-2. [Contents](D00_00_README.md)
-3. [Next: Appendix: reuse philosophy](A1_reuse_philosophy.md)
+Copy a prompt into your LLM with this bundle available to it. Each one hooks a runbook in the `.super` folder, and pasting it authorizes what that runbook lists; the stop points are described on [D01](D01_overview.md#ask-your-llm-to-get-started).
+
+**Change the movement module**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_change-a-module.md in the .super folder of these docs. I want to change the movement module so that [describe the behavior]. Say whether the change belongs to the HMC or to how goals are sent to the NVMC, and start from the revision D06's version map names.
+```
+
+**Compare HMC and NVMC in a match**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_run-a-match.md in the .super folder of these docs. Plan a run that puts the HMC on one team and the NVMC on the other, tell me which of the retained plans and flags would allow it, and stop at anything the runbook says cannot be done.
+```
+
+**Review a match for stalls**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_review-a-match-replay.md in the .super folder of these docs. Focus my notes on standing still, hopping and failed routes, and show the delegation and movement rows beside each note.
+```
+
+**Reproduce the stationary-time runs**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_reproduce-a-historical-run.md in the .super folder of these docs. Use run 182 and then the HMC runs 11 and 12 as far as the bundle holds them, and tell me what stops an exact repeat.
+```
+
+**Check the movement tests**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_build-and-test-the-bot.md in the .super folder of these docs. Run ExecutorIndependence and CombinedHoldArrival first and report what they show.
+```

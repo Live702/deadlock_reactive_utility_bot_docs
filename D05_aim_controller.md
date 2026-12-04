@@ -174,8 +174,36 @@ Run 184 did not run the reconstructed aim calculation as the bot's aiming contro
 
 Compare and observe capture code includes native hooks. The retained source contains those paths; the previously held instrumented aim run did not occur.
 
-## Navigation
+## Hooks
 
-1. [Previous: Perception, reactive utility and the meta](D04_perception_reactive_utility_and_meta.md)
-2. [Contents](D00_00_README.md)
-3. [Next: Movement controller: versions and results](D06_movement_controller.md)
+Copy a prompt into your LLM with this bundle available to it. Each one hooks a runbook in the `.super` folder, and pasting it authorizes what that runbook lists; the stop points are described on [D01](D01_overview.md#ask-your-llm-to-get-started).
+
+**Change the aim module**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_change-a-module.md in the .super folder of these docs. I want to change the aim module so that [describe the behavior]. Start from the revision D05's version map names for Option B and keep the change behind a default-off switch.
+```
+
+**Build and test the native aim binding**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_build-and-test-the-bot.md in the .super folder of these docs. Include the native bridge build and report the three native test executables' totals.
+```
+
+**Observe Valve's aim in a match**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_run-a-match.md in the .super folder of these docs. Run the REF kind so Valve drives the bots and the bridge observes Valve's aim, with my chosen length and speed.
+```
+
+**Re-find the aim routine on a new build**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_port-to-a-new-game-build.md in the .super folder of these docs. Do the aim routine steps only: run the signature check on my install and report whether the binding still holds.
+```
+
+**Reproduce the direct native call**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_reproduce-a-historical-run.md in the .super folder of these docs. Use run 184, the run D05 describes for the direct native call, and give me the dossier.
+```

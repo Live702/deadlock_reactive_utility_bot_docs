@@ -35,7 +35,7 @@ A portable bundle can use this layout. It describes the intended arrangement; an
 ```text
 deadlock-bot/
   docs/                 Contents, chapters, appendices and references
-    .super/programs/    Setup and reproduction instructions for your LLM
+    .super/             Runbooks for your LLM (program files, no subfolders)
   docviewer/            Viewer, local assets and optional reader extension
   alphalisk/            Framework instructions and coordination tools
   bot/
@@ -45,29 +45,87 @@ deadlock-bot/
   project-records/      Original bot research, intent and design records
 ```
 
-Keep the viewer’s own files together and preserve relative paths inside the docs and Alphalisk folders. The viewer accepts the documentation folder explicitly, so the bundle can be moved or renamed. The programs below locate the supplied components and adapt their commands to the receiving machine.
+You can move or rename the bundle. Your copy's folder names may differ from the layout above, and the runbooks find each part by the names of its files rather than its folder.
 
 ## Ask your LLM to get started
 
-To open the documentation, tell your LLM:
+Each prompt below hooks one **runbook**: a `program` Markdown file in the `.super` folder beside these pages that tells your LLM what to find, what to run and when to stop. Copy a prompt into your LLM with this bundle available to it. Pasting a prompt authorizes the actions its runbook lists, including downloads, installs, builds and launching the isolated test server. Every runbook stops and asks before it spends money, handles your credentials, accepts a Windows elevation prompt for you, deletes or overwrites anything you already have, or changes any firewall rule.
 
-> Review the **open-project-documentation** program supplied with these docs. Locate the viewer and the current documentation edition in my extracted bundle, start the viewer, check navigation, and give me the URL.
+The prompts are in the order to use them: read the docs, set the machine up once, watch a demo match, then go further. Each group says what it needs.
 
-To begin development, tell it:
+### Read
 
-> Review the **prepare-alphalisk-workspace** program. Set up a fresh workspace using the shipped framework and bot records, then read the chapter for the module I want to work on. Tell me which source revision and records you found.
+Needs only the bundle.
 
-The detailed instructions are `program` records for the LLM. They cover component discovery, commands, limits and completion checks:
+**1. Open these docs**
 
-| Program | Use it to |
-|---|---|
-| [open-project-documentation](.super/programs/2026-12-03-21-00_program_open-project-documentation.md) | Open the docs; assist with the optional reader when requested. |
-| [prepare-alphalisk-workspace](.super/programs/2026-12-03-21-00_program_prepare-alphalisk-workspace.md) | Configure a working copy with framework instructions and project records. |
-| [inspect-bot-reproduction](.super/programs/2026-12-03-21-00_program_inspect-bot-reproduction.md) | Check prerequisites for a selected historical run or module version. |
+```text
+Follow the runbook 2026.12.03-21.30_program_open-project-documentation.md in the .super folder of these docs. Find the viewer and the current documentation edition, start the viewer, check that the pages and links work, and give me the URL.
+```
 
-A **game build** is Valve’s compiled version; a **code revision** is a commit in our repository. Each module’s version map identifies which implementation to inspect, and its run table records what happened with that configuration. The reproduction program checks whether the corresponding artifacts are available on your machine.
+### Set up (once)
 
-## Navigation
+Needs a Windows machine with Steam and Deadlock. Run prompts 2 and 3 in order.
 
-1. [Contents](D00_00_README.md)
-2. [Next: Alphalisk and FAB](D02_alphalisk_and_fab.md)
+**2. Set up everything**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_set-up-everything.md in the .super folder of these docs. I authorize you to download and install what it lists (the Deadworks framework and the build tools), to copy the game files from my own Steam install, and to make the code clone and the isolated server copy. Stop where it says to stop, and report what is ready and what is missing.
+```
+
+**3. Build and test the bot**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_build-and-test-the-bot.md in the .super folder of these docs. Build the plugin and, if the runbook says the native bridge is available, the bridge too, run every offline test, and give me a table of the counts beside the retained records and a statement of what those tests do not show.
+```
+
+### Run a demo
+
+Needs the setup above. Prompt 5 reviews the match that prompt 4 records.
+
+**4. Run a match**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_run-a-match.md in the .super folder of these docs. I authorize launching the isolated server for a 6v6 Infernus bot match under its conditions. Monitor the run, stop it on the stated rules, and give me the run folder and the match recording.
+```
+
+**5. Review a match replay**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_review-a-match-replay.md in the .super folder of these docs for the run I name (or the latest). Tell me how to open the recording and scrub it, then build a table of my notes by match time with the matching decision rows and scorecard figures, and turn the findings into tickets for the next change.
+```
+
+### Go further
+
+Prompt 6 needs only the bundle. Prompts 7 and 8 need the setup, and they use prompts 4 and 5 to prove a change.
+
+**6. Reproduce a historical run**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_reproduce-a-historical-run.md in the .super folder of these docs for run 182 (or the run or module version I name). Give me the commit, configuration, evidence and game build it needs and what stops an exact repeat, then hand me to the set-up, build and run runbooks.
+```
+
+**7. Change a module**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_change-a-module.md in the .super folder of these docs. I want to change the [perception | reactive utility | aim | movement] module so that [describe the behavior]. Set up the Alphalisk workspace, make the change on a new branch, run the offline checks, and plan the in-match check.
+```
+
+**8. Port to a new game build**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_port-to-a-new-game-build.md in the .super folder of these docs. Deadlock has updated. Read the new build, find what in the bot depends on the old one, re-derive it from my own install, and report what is verified for the new build and what is refused.
+```
+
+The runbooks and what they connect to are listed in the [hook map](.super/2026.12.03-21.40_edex_hook-map.md). A **game build** is Valve's compiled version; a **code revision** is a commit in our repository. Each module's version map says which implementation a run used, and the run table records what happened.
+
+| Prompt | Runbook | You get | Needs |
+|---|---|---|---|
+| 1 | [open-project-documentation](.super/2026.12.03-21.30_program_open-project-documentation.md) | A running viewer and a URL | The bundle |
+| 2 | [set-up-everything](.super/2026.12.03-21.30_program_set-up-everything.md) | Game, framework, code clone, isolated server | A Windows machine with Steam and Deadlock |
+| 3 | [build-and-test-the-bot](.super/2026.12.03-21.30_program_build-and-test-the-bot.md) | Built plugin and a test table | Prompt 2 |
+| 4 | [run-a-match](.super/2026.12.03-21.30_program_run-a-match.md) | A run folder and a match recording | Prompts 2 and 3 |
+| 5 | [review-a-match-replay](.super/2026.12.03-21.30_program_review-a-match-replay.md) | A notes table by match time and tickets | A recording from prompt 4 or the retained runs |
+| 6 | [reproduce-a-historical-run](.super/2026.12.03-21.30_program_reproduce-a-historical-run.md) | A reproduction dossier | The bundle |
+| 7 | [change-a-module](.super/2026.12.03-21.30_program_change-a-module.md) | A committed change and an in-match check plan | Prompts 2 and 3 |
+| 8 | [port-to-a-new-game-build](.super/2026.12.03-21.30_program_port-to-a-new-game-build.md) | A branch verified or refused for the new build | Prompts 2 and 3 |

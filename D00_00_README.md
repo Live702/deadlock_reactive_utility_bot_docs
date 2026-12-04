@@ -39,7 +39,3 @@ RM.prov.grounding: Existing project documentation, retained bot/code-r2 source a
 3. [Alphalisk 4.1 specification](reference/R3_Alphalisk_4_1.md)
 
 <!-- ASSISTANT-ONLY: This edition has Contents, an Overview, five chapters and three appendices. Open the adjacent open-docs-r4 launchers, keep the viewer running, and use its printed localhost URL. Reader setup is in sibling docviewer/reader/README.md. Existing authoring guidance remains in the previous bot docs edition’s .super/reference/D152_documentation-tone-guide-r2.md; do not expose it as reader content. Launching the viewer does not authorize game tests or installations. -->
-
-## Navigation
-
-1. [Next: Overview](D01_overview.md)

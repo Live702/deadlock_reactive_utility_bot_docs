@@ -99,8 +99,30 @@ This package supplies the team's source implementations and behavioral documenta
 
 The originals and copies need the same inputs and state, including time and random values. A comparison can change those values simply by calling a function twice. A useful check therefore isolates or replays the relevant context rather than assuming two consecutive calls experienced the same world.
 
-## Navigation
+## Hooks
 
-1. [Previous: Appendix: reuse philosophy](A1_reuse_philosophy.md)
-2. [Contents](D00_00_README.md)
-3. [Next: Appendix: Valve’s brain and the replica](A3_valve_brain.md)
+Copy a prompt into your LLM with this bundle available to it. Each one hooks a runbook in the `.super` folder, and pasting it authorizes what that runbook lists; the stop points are described on [D01](D01_overview.md#ask-your-llm-to-get-started).
+
+**Set up the decompilation tools**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_set-up-everything.md in the .super folder of these docs. Then check that objdump and the other tools A2 names are installed, and tell me what is missing.
+```
+
+**Re-derive a function on a new build**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_port-to-a-new-game-build.md in the .super folder of these docs. Do it for the aim routine first, and keep every disassembly and dump outside the repository.
+```
+
+**Build the native tests**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_build-and-test-the-bot.md in the .super folder of these docs. Include the native bridge and report the printed totals.
+```
+
+**Read a decoded routine**
+
+```text
+Using A2 and A3, explain how the routine at the center of [aim | movement | schedule] was decoded, what is established and what is still UNKNOWN.
+```

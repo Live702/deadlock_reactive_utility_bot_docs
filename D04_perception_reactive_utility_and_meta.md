@@ -511,8 +511,36 @@ The modular `Bot.Contracts`, `Bot.Perception` and `Bot.Utility` projects declare
 
 The table identifies configurations worth inspecting. The behavior observations above are the attending developer’s qualitative review across the experiments; early recordings are not all included in the package.
 
-## Navigation
+## Hooks
 
-1. [Previous: How our code reaches the game](D03_how_our_code_reaches_the_game.md)
-2. [Contents](D00_00_README.md)
-3. [Next: Aim controller: versions and results](D05_aim_controller.md)
+Copy a prompt into your LLM with this bundle available to it. Each one hooks a runbook in the `.super` folder, and pasting it authorizes what that runbook lists; the stop points are described on [D01](D01_overview.md#ask-your-llm-to-get-started).
+
+**Change how the bot scores or chooses**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_change-a-module.md in the .super folder of these docs. I want to change the reactive utility module so that [describe the behavior]. Use the worked scoring examples on D04 as the model for the offline test, then make the change on a new branch.
+```
+
+**Run the scoring tests**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_build-and-test-the-bot.md in the .super folder of these docs. Run TargetChoice.Tests and the other offline projects and compare the counts with the retained record.
+```
+
+**Review a match for bad decisions**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_review-a-match-replay.md in the .super folder of these docs. Focus my notes on oscillation, unsafe routes and unproductive choices, and show the utility rows beside each note.
+```
+
+**Reproduce a utility run**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_reproduce-a-historical-run.md in the .super folder of these docs, for the run or utility version I name from the D04 version map.
+```
+
+**Turn the meta FAB into a test**
+
+```text
+Read the meta FAB flow on D04 and propose three in-match checks that would show whether the bot follows one phase of it, with what to look for in the replay and in the decision rows for each.
+```

@@ -35,7 +35,7 @@ An **instance** is an agent conversation with a durable identity that can be res
 
 [![The Deadlock bot workspace team map: USER, conversation front N3, coordinator N1, reviewer N2, measurement agent N9 and implementation and research instances N4 to N8](diagrams/historical-workspace-team-map.svg)](diagrams/historical-workspace-team-map.svg)
 
-This map records the team arrangement on **27 November**. N3 handled conversation with the attending developer; N1 coordinated the work; N2 reviewed candidates and evidence; N9 measured the results. N4–N8 implemented and researched the bot. The dashed links identify earlier agents retained for advice. It explains the project’s working arrangement at that stage; instance availability is checked separately when resuming work.
+This map records the team arrangement on **27 November 2026**. N3 handled conversation with the attending developer; N1 coordinated the work; N2 reviewed candidates and evidence; N9 measured the results. N4–N8 implemented and researched the bot. The dashed links identify earlier agents retained for advice. It explains the project’s working arrangement at that stage; instance availability is checked separately when resuming work.
 
 The workspace is recorded through three complementary mechanisms:
 
@@ -85,7 +85,7 @@ The full file-by-file inventory, including less common record labels, is in [R1]
 
 ## Ten project files to start with
 
-These original records give the attending developer the intent, architecture and most consequential implementation findings.
+These original records give the attending developer the intent, architecture and most consequential implementation findings. They are named records from the original development workspace and are not included here as files; [R1](reference/R1_deadlock_bot_markdown_manifest.md) gives the purpose of each.
 
 | File | Start here for |
 |---|---|
@@ -133,8 +133,30 @@ A question’s branches are alternative answers. A list groups applicable activi
 
 The FAB language reference can be viewed [here](reference/R2_FAB_1_1.md).
 
-## Navigation
+## Hooks
 
-1. [Previous: Overview](D01_overview.md)
-2. [Contents](D00_00_README.md)
-3. [Next: How our code reaches the game](D03_how_our_code_reaches_the_game.md)
+Copy a prompt into your LLM with this bundle available to it. Each one hooks a runbook in the `.super` folder, and pasting it authorizes what that runbook lists; the stop points are described on [D01](D01_overview.md#ask-your-llm-to-get-started).
+
+**Set up a workspace that follows Alphalisk**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_change-a-module.md in the .super folder of these docs. Do only its framework and workspace steps: locate the shipped Alphalisk, create a fresh workspace with the code clone, register me as an instance, and stop before any code change. Show me the registered instance and the workspace file.
+```
+
+**Turn a problem into tickets**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_review-a-match-replay.md in the .super folder of these docs. I will give you my notes from a match. Build the notes table and write one ticket per finding in the format of the Alphalisk tickets specification.
+```
+
+**Write a FAB flow**
+
+```text
+Read the FAB 1.1 specification (R2 in these docs) and write a FAB flow for [describe the behavior]. Check it against the eleven checks in section 11 of the specification and tell me which pass, which warn and what a cold reader might misread.
+```
+
+**Explain how a change moves through the loop**
+
+```text
+Using the design, implementation and testing flow on D02 and the ten starting records, explain how a change to [module] would travel from my observation to the next change: who scopes it, what records are written, how it is tested and how it is reviewed.
+```

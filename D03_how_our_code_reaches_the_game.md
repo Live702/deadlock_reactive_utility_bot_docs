@@ -84,8 +84,36 @@ The version maps in the following module chapters separate those arrangements. T
 | 186 | Pure-Valve observation | Recorded Valve’s aim outputs for the aim-point comparison. |
 | 187 | Movement-copy observer | Compared the copied movement axes while Valve controlled the bots. |
 
-## Navigation
+## Hooks
 
-1. [Previous: Alphalisk and FAB](D02_alphalisk_and_fab.md)
-2. [Contents](D00_00_README.md)
-3. [Next: Perception, reactive utility and the meta](D04_perception_reactive_utility_and_meta.md)
+Copy a prompt into your LLM with this bundle available to it. Each one hooks a runbook in the `.super` folder, and pasting it authorizes what that runbook lists; the stop points are described on [D01](D01_overview.md#ask-your-llm-to-get-started).
+
+**Build the plugin and the native bridge**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_build-and-test-the-bot.md in the .super folder of these docs. Report the plugin build, the test counts beside the retained records, and whether the native bridge built.
+```
+
+**Show how the plugin loads**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_run-a-match.md in the .super folder of these docs. Launch the isolated server for a short run and show me from the server log where the plugin loaded and how the bots were seated. Stop where the runbook says to stop.
+```
+
+**Reproduce the historical containment setup**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_reproduce-a-historical-run.md in the .super folder of these docs. Use run 183, the run D03 describes. Give me the commit, configuration, game build and what stops an exact repeat.
+```
+
+**Find which interface a change touches**
+
+```text
+Using D03, tell me which interface or input path a change to [aim | movement | decisions] would touch, who owns the player input command in that path, and which files hold it. Then follow 2026.12.03-21.30_program_change-a-module.md up to scoping the change.
+```
+
+**Check the plugin on a new game build**
+
+```text
+Follow the runbook 2026.12.03-21.30_program_port-to-a-new-game-build.md in the .super folder of these docs. Read the build number my install is on and tell me which guarded parts refuse it.
+```
