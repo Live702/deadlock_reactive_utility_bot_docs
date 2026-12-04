@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-21.56
+**Updated:** 2026.12.03-22.01
 **Purpose:** Explain perception, reactive utility and the meta within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -101,7 +101,7 @@ This is an opinionated starting point. It makes the desired behavior visible eno
 
 ### Refinements recorded with the tree
 
-Later refinements broadened roaming as the match progressed, while keeping lane activities available. Several approaches were tried to implement that progression; the [equation reference](D04_perception_reactive_utility_and_meta.md#calculation-reference) records the timing rules and scoring changes.
+Later refinements broadened roaming as the match progressed, while keeping lane activities available. Several approaches were tried to implement that progression; the equations below explain the timing rules and scoring changes.
 
 Later refinements also addressed finishing an engaged camp, defending the base, attacking shrines before the Patron and avoiding hazards. The compact tree preserves the original overview; subsequent implementations attempted these refinements as well.
 
@@ -131,7 +131,7 @@ activity value = calibration × expected reward × expected share
                  / max(one second, travel time + action time)
 ```
 
-The calibration puts values on a common scale. Expected share accounts for allies already collecting the same reward. Other enabled policies then adjust for health, danger and changing away from the current action. For example, an unattended distant wave can become more valuable than a nearby wave already shared with allies, while the nearby wave can still win when the bot has it to itself. These are the intended comparisons; the estimates and configuration determine the actual choice. The [equation reference](D04_perception_reactive_utility_and_meta.md#calculation-reference) preserves the full formulas, parameter values and worked calculations.
+The calibration puts values on a common scale. Expected share accounts for allies already collecting the same reward. Other enabled policies then adjust for health, danger and changing away from the current action. For example, an unattended distant wave can become more valuable than a nearby wave already shared with allies, while the nearby wave can still win when the bot has it to itself. These are the intended comparisons; the estimates and configuration determine the actual choice. The worked decisions and equation explanations below show how those comparisons are calculated.
 
 This separates the decision to go somewhere or engage a target from the machinery that moves and aims. It also makes the meta inspectable: a developer can ask whether an expected option was generated, why its score won or lost, and whether execution carried out the chosen action.
 
@@ -225,6 +225,232 @@ adjusted challenger = raw score × 3 / (3 + 0.8)
 
 **Connection to the project.** Repeated unnecessary switching is **oscillation**. The run-88 review described camp-and-wave oscillation, and the run-127 development account described brief trips that returned to the previous activity. `PricedSwitchCostTests.ChallengerValueIsDilutedByTheSwitchOverItsCommitment` checks this small-detour versus worthwhile-detour distinction. It verifies the comparison designed to address the observed behavior; a later match measurement of reduced detours is a separate check.
 
+<span id="calculation-reference" aria-hidden="true"></span>
+
+## How the utility equations work
+
+The three examples ask a practical question: **which useful job is worth doing next?** The equations below break that judgment into smaller questions. Each starts with the idea in ordinary language, then shows how the code expresses it.
+
+These are the scoring families used by the implementations described on this page. The earlier weighted model and the later reward-per-time model are successive versions. Their supporting rules changed too; the version map below connects those changes to the source.
+
+### How do we compare different reasons for choosing an action?
+
+The early model starts an action with a score, then adjusts it for the things that make it attractive or costly. A **weight** controls how strongly one consideration affects that score.
+
+```
+score = starting value + weighted desirability terms
+        − weighted costs − cost of changing actions
+```
+
+Some desirability terms use a number between zero and one. One means the consideration is fully satisfied; lower numbers mean it is less favorable. The code turns that number into a penalty:
+
+```
+desirability term = weight × ln(clamp(desirability, floor, 1))
+cost term = cost weight × cost amount
+```
+
+`clamp` keeps the input within the stated bounds. The small positive floor keeps zero out of `ln`, the natural logarithm. In this use, `ln` makes a small shortfall inexpensive and a very poor fit increasingly costly. A desirability of one contributes zero penalty. With a weight of two, a desirability of one-half contributes about −1.39.
+
+The bot adds the terms and compares the resulting scores. Where an observation is missing, some policies use a **prior**: an explicitly supplied estimate. The estimate remains identifiable in the recorded result.
+
+### When should low health make retreat more attractive?
+
+The activity model combines the value of being somewhere with the opportunity available there. It subtracts danger, excessive travel and changing-plan costs. Retreat receives a bonus that grows as health falls:
+
+```
+activity score = position value + activity baseline + opportunity + retreat bonus
+                 − over-budget cost − danger cost − switching cost
+
+retreat bonus = retreat weight × (1 − current health / maximum health)^4
+```
+
+The power of four makes the response gentle at high health and much stronger near death. With the aggressive profile’s retreat weight of 16, half health gives a bonus of 1; one-quarter health gives about 5. The cautious profile uses a weight of 20.
+
+In this earlier model, ordinary activities pay `threat weight × expected damage / current health`; retreat receives the health bonus instead. Lane presence starts with a baseline of one; other activities start at zero. The over-budget cost charges for exceeding an activity’s travel budget. These terms shape the comparison alongside the other enabled policies, including emergency responses.
+
+### Which position lets us do useful work safely?
+
+The first position model rewards friendly support and attraction to useful places, such as a wave. It charges for expected damage and travel:
+
+```
+position score = attraction
+                 + safety weight × ln(max(support floor, friendly support))
+                 − threat weight × expected damage
+                 − travel weight × travel distance
+```
+
+The support floor supplies a minimum positive value for the logarithm. More support improves this part of the score, with diminishing returns. A nearby useful position can beat a distant one, while an exposed position loses value through its expected damage.
+
+A later model asks a more concrete question: **over the next few seconds, how much can we do here, and what will it cost us?** It estimates a three-second window:
+
+```
+time available to shoot = max(0, window − travel time)
+position score = damage-score weight × (outgoing damage − incoming damage
+                                        − damage opportunity lost while recovering)
+```
+
+Outgoing damage is the best damage available against one currently visible, in-range target during the remaining time, capped by known target health. Incoming damage is the estimated incoming rate multiplied by the window. Recovering from that damage takes time:
+
+```
+recovery time = incoming damage / recovery rate + retreat time
+lost opportunity = our damage rate × min(window, recovery time) × recovery fraction
+```
+
+A spot can therefore offer a shot and still be poor overall because reaching it takes too long or recovering afterward costs too much. When this net model is enabled, the host removes the earlier ordinary threat charge so that charge is not added on top of the new incoming-damage term.
+
+### Which target is easier to finish?
+
+The original target model gives an enemy more value as fewer shots are needed to finish it. Its **finishability** estimate is:
+
+```
+finishability = 1 / (1 + max(0, target health / shot damage − 1) × health-curve scale)
+```
+
+A target that needs one shot gets a value of one. More required shots lower the value; the health-curve scale controls how quickly it falls. This estimate enters the weighted target comparison alongside target type, distance, expected return damage and tower exposure. Later versions also use shared kill value or explicit target-priority rules.
+
+### Is a wave, camp or structure worth the time?
+
+The later shared-value model treats time as the price of an opportunity. It asks how much reward our bot expects to receive for the time it must commit:
+
+```
+value = 1.05 × expected reward × expected share
+        / max(1 second, travel time + action time)
+```
+
+The calibration factor 1.05 keeps an unshared local wave at the earlier reference score of 14. The one-second minimum prevents tiny time estimates from producing enormous values. The first worked example shows how travel and sharing change the result.
+
+The same equation is used with different reward and time estimates:
+
+| Activity | What enters the comparison |
+|---|---|
+| Wave | A prior of 200 souls and fifteen seconds to clear it, adjusted for travel and allies sharing it. |
+| Camp | The members’ estimated soul reward; clear time is seen camp health divided by our damage rate, or a six-second prior when that estimate is unavailable. |
+| Structure pressure | Wave reward plus the value assigned to the fraction of a structure’s health we expect to remove. This prices progress in soul-equivalent units. |
+| Own-lane tower pressure | The same structure-pressure calculation, with action time limited to how long our wave can absorb the tower’s attacks. |
+
+For a weak camp, the retained estimate is `members × 43 × (1 + 0.0108 × elapsed game minutes)` souls; a later path accepts the camp’s authored reward directly. For structure pressure, the modeled damage fraction is `our landed damage rate × action time / structure health`, limited to the range zero to one.
+
+The shared model replaced an earlier roaming equation:
+
+```
+earlier roam score = starting value × opportunity
+                     − 0.65 × ln(1 + travel seconds)
+                     − 5 × risk − 3 × (1 − health fraction)
+```
+
+Here, risk is expected encounter damage divided by current health. The earlier model gave activities separate starting values. The shared model made wave, camp and structure opportunities easier to compare on a common reward-and-time basis.
+
+### How much danger does an action expose us to?
+
+The later danger rule asks what fraction of our current health we expect to lose over a short window:
+
+```
+expected health fraction lost = incoming damage rate × window / current health
+danger cost = threat weight × min(1, expected health fraction lost)
+```
+
+The location matters. The bot should price the danger at the place an action would take it. Otherwise, retreat can briefly remove the current danger, make the old position attractive again, and send the bot straight back into the same problem.
+
+An unsafe lane position also pays at least the configured unknown-threat estimate. Structure threat depends on whether allied troopers are absorbing its attacks or the structure is attacking us. Immediate emergencies can invoke stronger responses.
+
+### Is this fight worth taking?
+
+The second worked example shows the corrected fight model. It combines the reward for a possible kill with the expected damage, the chance of dying and the time available to finish the enemy.
+
+First, the model estimates relative strength from health fractions. It adds the friendly fractions together and does the same for the enemy:
+
+```
+modeled chance of winning = friendly strength²
+                           / (friendly strength² + enemy strength²)
+```
+
+Unknown enemy health counts as full health. These are model estimates used to compare choices.
+
+The reward starts with the shared value of the kill bounty, our participant share and that modeled winning chance. The correction then asks whether the enemy is likely to stay in contact long enough, and whether the expected damage could kill us:
+
+```
+gain = shared value of (enemy bounty × our reward share × chance of winning)
+contact factor = min(1, 3 seconds / estimated fight time)
+chance of dying = min(1, incoming damage rate × fight time / our health)
+                  × (1 − chance of winning)
+
+fight score = gain × contact factor − incoming-health cost − death cost
+```
+
+The three-second contact window discounts long hypothetical kills. Death cost uses the same shared-value equation, with this expected loss as its reward input:
+
+```
+expected death loss = chance of dying
+                      × (our bounty + respawn time × missed farming rate)
+```
+
+The bounty and respawn estimates rise with elapsed game time. The retained model uses linear ramps over forty minutes: bounty from 200 to 2,200 souls, and respawn from ten to sixty seconds. Its missed-farming rate is the wave prior divided by its clear time. The half-health example above shows those inputs producing a modeled loss of 666.67 souls before multiplying by death probability.
+
+The earlier fight version charged `(1 − chance of winning)` as the chance of dying. The correction ties death risk to the damage expected during the fight. In the host, a sufficiently low-health target can also retain the stronger legacy finishing score.
+
+### How urgent is defending a Walker?
+
+The Walker-defense model asks how likely the structure is to fall during the time needed to reach it and help:
+
+```
+time until it falls = Walker health / estimated incoming damage rate
+urgency = clamp((travel time + defend time) / time until it falls, 0, 1)
+defense score = shared value of (Walker reward × urgency)
+```
+
+The damage estimate combines nearby enemy heroes and troopers. With no estimated incoming damage, this defense score is zero. The retained defend-time prior is fifteen seconds, and the modeled Walker reward is 3,675 souls. Allies already defending reduce the bot’s expected share in the common value function.
+
+A threatened Walker can therefore outweigh ordinary farming. Successful defense still depends on detecting the threat and reaching it. The observed gaps in map-wide defense remain part of the play assessment below.
+
+### When is it worth changing the plan?
+
+The third worked example prices turning and replanning as time that a new action must repay:
+
+```
+switch time = min(180 degrees, absolute turn) / 150 degrees per second
+              + 0.2 seconds
+adjusted challenger = challenger value × commitment time
+                      / (commitment time + switch time)
+```
+
+The current action keeps its value. A challenger needs enough advantage to cover the switch. Commitment is floored at one second; the host uses estimated travel time for that term. Negative challenger scores are left unchanged. Emergency, base-defense and finishing cases have specified exceptions.
+
+An earlier guard instead added a brief bonus for staying with an action and a temporary penalty for returning to recently abandoned work. Its default return penalty was `2.5 × 2^(recent abandonments − 1)`. Repeated returns became increasingly expensive.
+
+Keeping a useful option available also matters. A new escape normally needs a positive value to enter the comparison. Once escape is the current action, it remains available to be outscored normally. Removing it just because its value briefly reached zero had allowed an even worse option to win.
+
+### How does elapsed game time change the choices?
+
+The development explored both changing scores over time and widening the set of available actions. The revised progression uses the latter approach: more heroes can consider map-wide work as the game develops, while the shared utility model compares their options.
+
+| Mechanism | Plain-language effect |
+|---|---|
+| Earlier score tuning | From twelve to eighteen game minutes, some rotation values increased while an uncontested own-lane score was reduced. |
+| Separate fifteen-minute unlock | Other-wave, gank, join-fight and split-push options became available even while a hero’s phase remained LANING. |
+| Revised progression | The target share of heroes considering map-wide work rises from zero at fifteen minutes to 40 percent at seventeen, then to everyone at twenty-three. |
+
+The revised target rises linearly between those times. It promotes whole heroes, starting with quieter lanes, and counts heroes already roaming or ending. For a six-hero team, the 40 percent target means three heroes. Under this mode, the earlier time-based score bonuses are disabled.
+
+These are elapsed match times. The version and configuration determine which mechanism a run used.
+
+### Equation source lookup
+
+The explanations above are enough to follow the comparisons. This table points to the exact implementation and tests for further inspection.
+
+| Question | Source |
+|---|---|
+| Weighted scores and final selection | `FirstBot/Decision/Selection/UtilitySelector.cs` |
+| Activity health and retreat | `FirstBot/Decision/Activities/LeashActivityScoring.cs`; `config/personas/leash-aggressive.json`; `leash-cautious.json` |
+| Position and recovery costs | `FirstBot/Decision/Positioning/PositionalScorer.cs`; `PositionNetValue.cs`; host `LeashingNativeController.cs` |
+| Original target desirability | `FirstBot/Decision/Activities/LeashingActivities.cs` |
+| Wave, camp and structure value | `src/Utility/OneValueUnitPolicy.cs` |
+| Earlier roaming comparison | `src/Utility/RoamingPolicy.cs`; history before `1475f80` |
+| Fight and Walker-defense value | `src/Utility/OneValueEngagements.cs`; `TargetKillValue.cs` |
+| Danger | `src/Utility/DangerRealThreatPolicy.cs` |
+| Commitment, switching and escape | `src/Utility/OscillationGuard.cs`; `PricedSwitchCost.cs`; `EscapeValueRule.cs` |
+| Time-based tuning and eligibility | `src/Utility/RoamingTuningPolicy.cs`; `RoamingProgressionPolicy.cs`; `PhaseGatePolicy.cs` |
+| The three worked comparisons | `tests/TargetChoice.Tests/OneValueUnitTests.cs`; `FightRealDeathTests.cs`; `PricedSwitchCostTests.cs` |
+
 ## Strengths and promising behaviors
 
 - **Playing with the wave.** A wave is the group of allied troopers advancing along a lane. Bots played alongside it and reset their position when it died, showing a recognizable response to the changing lane situation.
@@ -284,227 +510,6 @@ The modular `Bot.Contracts`, `Bot.Perception` and `Bot.Utility` projects declare
 | 120, 127 and 128 source accounts | Weak fight conversion, short detours and unstable escape eligibility. | Motivated the specific tuning changes in the version map. |
 
 The table identifies configurations worth inspecting. The behavior observations above are the attending developer’s qualitative review across the experiments; early recordings are not all included in the package.
-
-## Calculation reference
-
-The following equations and tables preserve the implemented models and worked examples. They support detailed inspection of the scoring. A **pure function** computes from its supplied inputs without reading the live game. A **fixture** is a controlled test example with specified inputs. The worked arithmetic below is illustrative calculation, not a recovered live decision.
-
-### 2. The original weighted scoring framework
-
-The common scoring function in `UtilitySelector.cs` is:
-
-```
-S = b + sum[w_i × ln(clamp(q_i, epsilon_i, 1))]
-      - sum[c_j × x_j] - switching_cost
-```
-
-| Symbol | Meaning |
-|---|---|
-| `S` | The candidate's utility score; larger wins. |
-| `b` | A starting score, such as a target-class preference. |
-| `q_i` | A desirability estimate between zero and one, such as how favorable a target is to finish. |
-| `w_i` | The nonnegative weight of that desirability term. |
-| `epsilon_i` | A small positive floor so a zero estimate does not require the logarithm of zero. |
-| `x_j`, `c_j` | A physical or opportunity cost and its nonnegative weight. |
-| `switching_cost` | A penalty applied when changing away from the incumbent. |
-
-`clamp` limits a value to the specified range. `ln` is the natural logarithm. A desirability of one contributes zero; smaller values contribute increasingly negative amounts. Increasing a term's weight makes that shortfall matter more. Invalid inputs produce no score. Missing observations can use an explicitly configured **prior**, a developer-supplied estimate, and the result retains that estimated status.
-
-#### Activity health and danger
-
-`LeashActivityScoring.cs` combines position and opportunity with health-related terms:
-
-```
-S_activity = position + baseline + opportunity + retreat_bonus
-             - over_budget_cost - threat_weight × expected_damage / current_health
-             - switching_cost
-
-retreat_bonus = retreat_weight × (1 - health_fraction)^retreat_exponent
-```
-
-The health fraction is current health divided by maximum health, limited to the range zero to one. The baseline is one for lane presence and zero for the other activity kinds. The retreat bonus applies to the retreat activity; the damage term applies to the other activities in this original path.
-
-The aggressive and cautious profiles use retreat weights of 16 and 20 respectively, with an exponent of four. At half health, those bonuses are 1 and 1.25. At one-quarter health they grow to about 5 and 6.3. The curved response makes lost health increasingly important without making this particular term an unconditional retreat instruction. Other enabled safety policies can impose stronger conditions.
-
-#### Position and target scores
-
-The base position scorer uses:
-
-```
-P = - threat_weight × expected_damage
-    + safety_weight × ln(max(safety_floor, friendly_support))
-    + attraction - travel_weight × travel_distance
-```
-
-Friendly support estimates how much nearby friendly units or structures help that position. Attraction rewards useful locations such as the wave. Travel penalizes moving to the candidate point. The host adds structure danger, commitment and other enabled adjustments around this base formula.
-
-A later position model estimates a short combat window:
-
-```
-active_time = max(0, horizon - travel_time)
-outgoing = best damage to one visible, in-range target during active_time
-incoming = estimated incoming damage rate × horizon
-recovery_time = incoming / recovery_rate + retreat_time
-lost_opportunity = our_damage_rate × min(horizon, recovery_time) × recovery_fraction
-net_position_value = damage_score_weight × (outgoing - incoming - lost_opportunity)
-```
-
-In the retained profiles the horizon is three seconds. The model considers one gun shooting one target; it does not sum simultaneous damage to every enemy. Its recovery and threat rates are declared estimates. The host removes the original ordinary threat charge when this net model is active, avoiding the same incoming damage being charged twice.
-
-The original target selector also uses the logarithmic scoring function. Its finishability estimate is:
-
-```
-finishability = 1 / [1 + max(0, target_health / shot_damage - 1) × health_curve_scale]
-```
-
-A target close to dying has a larger finishability estimate. Target-class preference, aggression, expected incoming damage, tower exposure, relative kill time and distance contribute separately. Later target policies replace some of this with shared kill value or explicit priority bands. There is no single target formula active in every historical configuration.
-
-### 3. Why the shared value model was introduced
-
-The original roaming equation was:
-
-```
-S_roam = basis × opportunity
-         - 0.65 × ln(1 + travel_seconds)
-         - 5 × risk - 3 × (1 - health_fraction)
-```
-
-Here `basis` is an activity's starting value, `opportunity` its estimated usefulness, and `risk` expected encounter damage divided by current health. The numbers are implementing-agent tuning choices, not measurements of what a human player should value. For example, the source assigns an other-lane wave a basis of 11 and Walker defense a basis of 16 before adjustments.
-
-This could leave two activities on incompatible scales. In the retained unit fixture, an unattended other-lane wave twenty seconds away scored about 9 on the old equation. Own-wave value was anchored around 14, and the old comparison did not symmetrically account for how many allies were already farming that wave.
-
-`OneValueUnitPolicy` instead starts from reward per time committed:
-
-```
-V = W × reward_souls × share / max(1 second, travel_seconds + action_seconds)
-W = 14 × 15 / 200 = 1.05
-```
-
-**Souls** are the game's purchase currency. A structure can be assigned a soul-equivalent reward so its value can enter the same calculation. `share` is the retained code's expected per-hero fraction when allies already occupy the opportunity. `W` is a calibration factor that keeps the alone-at-own-wave reference at 14; it is not an additional game reward.
-
-The wave model uses developer priors of 200 souls and fifteen seconds to clear it. A **prior** is an explicit estimate used where the live observation or decoded constant is incomplete. The source distinguishes these priors from values it attributes to game data.
-
-The first worked decision above shows the wave-sharing calculation and its two outcomes.
-
-The shared-value path replaces the old basis-and-log-travel part of the roaming score. It still has surrounding health and risk adjustments. A feature flag is a runtime switch that enables a particular code path. Those switches and additional policies determine which complete path a recorded run used.
-
-#### Elapsed match time: score tuning and candidate unlocks were different mechanisms
-
-The numbers **15:00, 17:00 and 23:00 are elapsed times within the match**. USER specified the desired roaming progression; implementing agents translated it into different mechanisms as the design changed. A phase or posture here means the set of activities a bot is permitted to consider.
-
-The retained source establishes these distinctions (SUPPORTED):
-
-| Implementation | Runtime switch | What time changes |
-|---|---|---|
-| Earlier tuning, `fb38a07` | `N5_ROAMING_TUNING=1` | Between 12 and 18 game minutes, some rotation starting values increase up to 1.5 times and an uncontested own-lane score loses up to 3. This is soft score tuning. |
-| Separate unlock rule, also introduced at `fb38a07` | `N5_ROAMING_RULE6_UNLOCK=1` | From 15 game minutes, other-wave, gank, join-fight and split-push candidates unlock even while the phase label remains LANING. This is a fixed eligibility rule. |
-| First 15/17/23 progression, `7bb686c` | `N5_ROAMING_PROGRESSION=1` | A schedule promotes heroes into map-wide selection toward the 17- and 23-minute targets. This first version also increased rotation values and added time-scaled bonuses. |
-| Revised progression, `a84a92c` and the inspected package snapshot | `N5_ROAMING_PROGRESSION=1`, with the phase gate enabled | The target fraction begins rising from zero at 15 minutes, reaches 40 percent at 17 and all heroes at 23. Fixed promotion rules widen the candidate set. The earlier score ramps, lane-score discounts and consideration bonuses are disabled under this progression mode. |
-
-The progression implements its target by promoting whole heroes, with quieter lanes first; it is not a timer that assigns a different weight to every action. Heroes already in roaming or ending count toward the target. For six registered heroes, the 40 percent target rounds up to three heroes in map-wide selection. The remaining utility comparison uses the shared scoring model.
-
-The source definitions establish what each enabled path does. Which of these switches was active in every historical run is **UNKNOWN in this walkthrough**; inspect that run's configuration before assigning its behavior to a timer rule. The progression source and host integration are `RoamingProgressionPolicy.cs`, `RoamingTuningPolicy.cs`, `PhaseGatePolicy.cs`, `LeashingNativeController.Progression.cs`, `LeashingNativeController.PhaseGate.cs` and `LeashingNativeController.Roaming.cs`.
-
-### 4. Danger must discriminate between destinations
-
-The replay review of run 88 identified a case where applying the same danger penalty to every option did not make retreat win. Subtracting the same amount from two scores leaves their ordering unchanged. The useful question is how much danger each proposed action exposes the bot to.
-
-The later real-threat policy prices the fraction of health expected to be lost over a horizon:
-
-```
-danger = threat_weight × min(1, incoming_damage_per_second × horizon / current_health)
-```
-
-For an unsafe lane stand it also applies at least the configured unknown-threat estimate. The source retains stronger responses for immediate emergencies. The danger at the proposed destination is used where available, so leaving an enemy's range does not automatically erase the cost of returning to the same dangerous point.
-
-**Recorded failure and learning:** the run-93 source account describes repeated lane-to-retreat changes. Danger was assessed at the bot's current position: retreat made the danger disappear, lane won again, and the bot returned into the fire. Destination-based scoring addressed that feedback error. It is a change in what is being evaluated, not merely a larger retreat weight.
-
-See the replay-review source for the earlier observed failures and the distinction between utility intent and movement delegated to Valve.
-
-### 5. Fighting: reward, survival and the chance to finish
-
-`OneValueEngagements` estimates a fight's value from its reward and costs. Its model of winning is:
-
-```
-p_win = U² / (U² + E²)
-```
-
-`U` is the sum of our side's health fractions and `E` the equivalent sum for the enemy side. Unknown enemy health counts as full health. This is a modeling assumption about comparative strength, not a measured win probability for Deadlock.
-
-The original shared-unit fight calculation was:
-
-```
-gain = Value(hero_bounty × kill_share × p_win, travel, fight_time)
-old_death_cost = Value((1 - p_win) × death_souls, travel, fight_time)
-S_fight_old = gain - incoming_health_loss_cost - old_death_cost
-```
-
-`Value` is the shared reward-per-time function from section 3. `kill_share` is the retained per-participant bounty fraction. `death_souls` combines the bot's modeled kill bounty, the reward associated with its elimination, with the farm it would miss during a modeled respawn. The bounty and respawn ramps include developer estimates; they are not complete observations of the actual reward and respawn mechanics.
-
-**Recorded failure:** the implementing agent's run-120 account reported very little kill conversion and strongly negative fight values. The old formula treated losing a fight as equivalent to dying, even when the projected damage would not kill the bot.
-
-The correction in commit `22f81d1` models death risk and contact separately:
-
-```
-p_death = min(1, incoming_damage_rate × fight_time / own_health) × (1 - p_win)
-p_stays = min(1, 3 seconds / fight_time)
-S_fight_new = gain × p_stays - incoming_health_loss_cost
-              - Value(p_death × death_souls, travel, fight_time)
-```
-
-The three-second contact window is a developer prior for how long an enemy hero stays available. It reduces the value of a long hypothetical kill that the enemy could leave. Fight time comes from visible enemy health and estimated allied damage in the host; the pure helper has an explicit fallback when that estimate is absent.
-
-The second worked decision above expands the half-health calculation and compares it with the healthy and low-health cases from `FightRealDeathTests`.
-
-In the game host, an enemy at or below the configured finish threshold can retain the stronger of the legacy and shared-value scores. Thus this helper's value is only one part of the final host decision.
-
-### 6. Avoiding repeated changes of plan
-
-**Oscillation** means repeatedly switching back and forth between choices without making useful progress. The run-88 replay showed camp-and-wave oscillation; later source accounts describe retreat and short detour versions of the same symptom.
-
-The first guard added temporary commitment and return penalties. With `k` recent abandonments of a choice, its default return penalty is `2.5 × 2^(k-1)`, while a short dwell bonus favors continuing the incumbent. Emergency handling can bypass these terms. This suppresses some reversals, but an additive penalty can hide an incorrect underlying value model.
-
-A later policy charges the challenger for the time lost turning and replanning:
-
-```
-switch_time = min(180 degrees, absolute_turn) / 150 degrees_per_second + 0.2 seconds
-V_challenger_adjusted = V_challenger × C / (C + switch_time)
-```
-
-`C` is the challenger's modeled commitment, floored at one second. The host version uses travel to the proposed point as that commitment estimate. Negative values are left unchanged; otherwise diluting a negative value would accidentally make it more attractive. The policy leaves the incumbent unchanged and exempts specified emergency, base-defense and finishing cases.
-
-The third worked decision above shows the turning-time calculation and its effect on small and valuable detours.
-
-Candidate availability is another source of apparent instability. In run 128's source account, a rule removed an already-active escape option when its value fell to zero, allowing a negative-valued wave choice to win. The escape option returned on the next decision. `EscapeValueRule` was changed so that positive value is required to enter escape, while an incumbent escape remains available to be outscored normally. No weight can retain a choice that has been deleted before comparison.
-
-### 7. What tuning changed, and what its evidence establishes
-
-| Stage | Problem or observation | Implementing-agent change | Supported result |
-|---|---|---|---|
-| Run 88 replay review | A bot repeatedly moved toward a camp and back; other choices crossed unsafe or irrelevant areas | Separate commitment, eligible camp selection, destination danger and execution ownership | The attending developer observed the unwanted behavior; the linked review identifies distinct causes and requested fixes. |
-| Destination-threat change | Leaving danger made the lane attractive again, causing repeated returns | Score danger where the candidate would put the bot | Code addresses that feedback mechanism; its comment reports the motivating run-93 failures. |
-| Shared value, commits `1475f80` and `159be63` | Own and other-wave preferences used incompatible bases and sharing treatment | Compare expected reward per commitment time with symmetric sharing | Unit fixtures demonstrate that an unattended reachable wave can beat an oversubscribed own wave. |
-| Real-threat policy, `a0ab21c` | Large or equally applied penalties could dominate without distinguishing useful alternatives | Use expected health loss over a defined horizon, while retaining emergency handling | The code gives a common interpretable danger term; this alone does not establish good match play. |
-| Fight correction, `22f81d1` | Run-120 account reported missed fighting opportunities and poor kill conversion | Distinguish losing from dying; discount kills that require more contact than expected | Worked fixtures rank healthy fights below farming and damaged, finishable enemies above it under the stated inputs. |
-| Switching correction, `1bbf3a7` | Run-127 account reported many brief detours that returned to the prior activity | Dilute challengers by turning and replanning time | Unit fixtures reject a small detour while preserving a substantially better opportunity. |
-| Escape eligibility, `abb04cb` | Run-128 account reported escape disappearing and returning between decisions | Apply the positive-score entry rule only to a new escape choice | The retained rule preserves the incumbent for normal comparison; evidence of a particular subsequent match is separate. |
-
-The useful progress was making comparisons explainable: reward has a shared time basis, danger refers to a location, death has a physical exposure estimate, and switching consumes time. The remaining task is to judge the whole behavior against the meta with the intended configuration. Mathematical ordering checks establish a narrow property; the incomplete historical decision inputs prevent a full replay of the earlier utility pipeline.
-
-
-
-### Code lookup
-
-| Subject | Source or history to inspect |
-|---|---|
-| Generic score and final maximum selection | `FirstBot/Decision/Selection/UtilitySelector.cs` |
-| Activity health terms and original target scoring | `FirstBot/Decision/Activities/LeashActivityScoring.cs`; `LeashingActivities.cs`; `config/personas/leash-aggressive.json`; `leash-cautious.json` |
-| Position value and recovery cost | `FirstBot/Decision/Positioning/PositionNetValue.cs`; `PositionalScorer.cs`; host `LeashingNativeController.cs` |
-| Original roaming score and shared-value substitution | `src/Utility/RoamingPolicy.cs`; `git show 1475f80^:src/Utility/RoamingPolicy.cs` |
-| Reward, sharing and fight model | `src/Utility/OneValueUnitPolicy.cs`; `OneValueEngagements.cs`; `TargetKillValue.cs` |
-| Danger and repeated switching | `src/Utility/DangerRealThreatPolicy.cs`; `OscillationGuard.cs`; `PricedSwitchCost.cs`; `EscapeValueRule.cs` |
-| Worked ordering examples | `tests/TargetChoice.Tests/OneValueUnitTests.cs`; `FightRealDeathTests.cs`; `PricedSwitchCostTests.cs` |
-| Runtime context for tuning | Commit messages for `22f81d1`, `1bbf3a7`, `abb04cb`; retained replay-tuning review; [run table](D04_perception_reactive_utility_and_meta.md#run-table) |
 
 ## Navigation
 
