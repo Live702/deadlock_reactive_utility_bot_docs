@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-21.47
+**Updated:** 2026.12.03-22.35
 **Purpose:** Explain Alphalisk and FAB, the project record types, and ten engineering records to begin with.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -47,41 +47,60 @@ The workspace is recorded through three complementary mechanisms:
 
 An agent uses those records to find its role and collaborators, then follows the project’s intent, specifications and current work records. Messages carry coordination; the design and work records preserve the information needed to continue the project.
 
-### The design, implementation and testing flow
+### A connected development process
 
-The diagram below connects the framework’s work and review flows to the bot project. It shows the responsible instances and the Markdown records used at each step. A **ticket** states one checkable need; a **sprint** groups assigned work and records its decisions, progress and review.
+The attending developer’s dialogue guides research and design. The resulting knowledge supports an MVP, then a commander’s intent for a **chug**, an authorized period of work containing several **sprints**, each taking a batch of tickets. ARCH translates the requirements into that work. Review can refine the design or confirm that the existing intent has been fulfilled.
 
-[![Alphalisk project workflow showing workspace and instance registries, mailbox coordination, user intent, research and design, ticket and sprint scope, implementation, game testing, user feedback, independent review, records and correction loops](diagrams/alphalisk-project-design-flow.svg)](diagrams/alphalisk-project-design-flow.svg)
+### Record types used in this flow
 
-The attending developer supplies the intended behavior and observations from testing. N1 turns that into scoped work, with research used to understand the problem and specifications used to make the required behavior precise. The implementing instance builds a candidate and checks it. A game experiment then connects that candidate and its configuration to observed behavior.
+These labels identify the project records that carry the work between people, instances and sessions. They are separate from tickets, sprints, code and executable checks.
 
-User testing supplies the judgment about whether the bot’s play is useful. It can happen while watching the match or while reviewing a **replay**, a recording that can be scrubbed, fast-forwarded and rewound. Timestamped concerns help the agents locate the relevant game state. N9’s measurements add evidence about what happened; N2 independently examines the candidate and supporting records. N1 records the disposition and the next work.
-
-The correction loop matters as much as the forward path. A test can reveal a missing observation, a poor score comparison, an execution failure or a mistaken integration assumption. Research separates those causes; the next change addresses the identified gap. A failed review returns the candidate for further work, while new behavior findings feed the next design decision.
-
-A run’s logs and replay are evidence artifacts. Its Markdown records describe the setup, observations and findings and point to those artifacts. The types below explain how that information is organized.
-
-## Record types used in this project
-
-The original bot records and the supplied setup programs use the types below. In timestamped filenames, the type follows the timestamp; tickets and sprint records use their own filenames.
-
-| Type | Project use |
+| Type | What it contributes |
 |---|---|
-| `user-thinking` | The attending developer’s intended behavior and design clarifications. |
-| `research` | Investigations of game behavior, interfaces and controller performance. |
-| `reference` | Technical designs and lookup information used during implementation. |
-| `plan` | Implementation steps and the checks intended to verify them. |
-| `spec` | Precise behavior, module contracts and interfaces. |
-| `helper` | Working notes, checklists and supporting lookups. |
-| `env` | Tooling and runtime configuration recorded during the project. |
-| `session` | Implementation state and the information needed to resume it. |
-| `program` | Reusable setup and reproduction procedures for the attending developer’s LLM. |
-| `index` | An entry point to the records for a particular effort. |
-| `missive` | A project assignment or technical instruction exchanged between agents. |
-| `ticket` | One implementation or investigation task and its status. |
-| `sprint` | A group of project tasks, its goals and progress. |
+| `usercontent`, `baf`, `user-thinking` | Supplied material, preserved dialogue and the attending developer’s reasoning. |
+| `research` | Investigations that inform the design and the next change. |
+| `spec` | Formal definitions of behavior, interfaces and conventions. |
+| `helper` | Design references, implementation guidance and working context. Older files use `reference` for this role. |
+| `plan` | The proposed implementation approach and its checks. |
+| `session` | Findings and state needed to resume work. |
+| `missive` | Agent correspondence carrying questions, assignments and findings. |
+| `edex` | An index explaining what each entry contributes, including the bundle’s hook map. |
+| `program` | The LLM runbooks included with this bundle. |
 
-The full file-by-file inventory, including less common record labels, is in [R1](reference/R1_deadlock_bot_markdown_manifest.md).
+### Three flow drafts for review
+
+#### 1. N3
+
+[![Draft 1, N3: dialogue and research build shared knowledge; intent becomes tickets and sprints; developer review refines requirements or leads to an audit of completion](diagrams/alphalisk-flow-draft-1-n3.svg)](diagrams/alphalisk-flow-draft-1-n3.svg)
+
+#### 2. N1
+
+[![Draft 2, N1: Alphalisk dialogue, center of excellence, MVP, commander’s intent, ARCH ticket pool, sprints and developer review](diagrams/alphalisk-flow-draft-2-n1.svg)](diagrams/alphalisk-flow-draft-2-n1.svg)
+
+#### 3. N2
+
+[![Draft 3, N2: people, instances, persistent knowledge and work tracking shown in connected lanes, with review and completion feedback](diagrams/alphalisk-flow-draft-3-n2.svg)](diagrams/alphalisk-flow-draft-3-n2.svg)
+
+### Applying the flow to the bot
+
+The following diagram updates the attending developer’s original bot-development loop. Diagnosis branches into scoring, behavior rules, movement and aim, or game integration. A correction becomes a testable candidate; testing then produces both human observations and recorded evidence for the next diagnosis.
+
+[![The updated bot development loop: root-cause analysis branches into scoring, behavior, controllers and integration, converges on implementation and a custom match, then splits into user testing and diagnostic capture before evidence review feeds the next correction](diagrams/bot-behavior-refinement-flow.svg)](diagrams/bot-behavior-refinement-flow.svg)
+
+The attending developer reviews live play or a **replay**, a recording that can be scrubbed, fast-forwarded and rewound. The developer’s judgment identifies what useful, believable behavior should look like. Game-state logs, reactive utility calculations and scores, configuration and recordings help the agents investigate what produced that behavior. Independent review checks the proposed explanation and the candidate’s evidence.
+
+The dashed voice-annotation component preserves the original goal: a voice agent informed by match state that links spoken concerns to the relevant moment. The project record demonstrates voice/chat direction, replay review and diagnostic logging; automatic voice-to-game-state annotation remains a target workflow. Human observations and recorded evidence can already inform the next change through the retained project records.
+
+### Work tracking and evidence
+
+Tickets and sprints have their own work-tracking formats:
+
+| Work record | What it carries |
+|---|---|
+| Ticket | One checkable need, its owner and progress. Its status folder identifies where the work stands. |
+| Sprint record | The agreed batch of work, the developer’s go, assignments, decisions, progress and review outcomes. |
+
+Run diagnostics, replay files and code revisions are evidence artifacts. The Markdown records explain their context and link them to the investigation or decision they support. [R1](reference/R1_deadlock_bot_markdown_manifest.md) provides the file-by-file inventory.
 
 ## Ten project files to start with
 
