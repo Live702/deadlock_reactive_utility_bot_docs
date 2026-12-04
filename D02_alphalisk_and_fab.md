@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-23.27
+**Updated:** 2026.12.04-15.43
 **Purpose:** Explain Alphalisk and FAB, the project record types, and ten engineering records to begin with.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -69,7 +69,7 @@ These labels identify the project records that carry the work between people, in
 
 ### Development flow
 
-[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-flow-draft-3-n2.svg)](diagrams/alphalisk-flow-draft-3-n2.svg)
+[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-development-flow-rows.svg)](diagrams/alphalisk-development-flow-rows.svg)
 
 ### Applying the flow to the bot
 
