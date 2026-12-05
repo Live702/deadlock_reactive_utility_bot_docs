@@ -53,7 +53,7 @@ An agent uses those records to find its role and collaborators, then follows the
 
 ### A connected development process
 
-The attending developer’s dialogue guides research and design. The resulting knowledge supports an MVP, then a commander’s intent for a **chug**, an authorized period of work containing several **sprints**, each taking a batch of tickets. ARCH translates the requirements into that work. Review can refine the design or confirm that the existing intent has been fulfilled.
+The attending developer and the agent fleet refine the conception through discussion, existing knowledge and research when needed. When implementation appears attainable, a commander’s intent is captured and the developer decides whether to approve development. ARCH plans from that intent and the shared knowledge. A **chug** is an authorized period of work containing several **sprints**, each taking a batch of tickets. Review can refine the design or confirm that the existing intent has been fulfilled.
 
 ### Record types used in this flow
 

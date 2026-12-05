@@ -163,7 +163,7 @@
 <rect x="470" y="2800" width="450" height="140" rx="11" fill="var(--background-tertiary)" stroke="var(--border-default)" />
 <rect x="470" y="2814" width="3" height="112" rx="1.5" fill="var(--accent-teal)" />
 <text x="488" y="2830" class="head">ARCH plans</text>
-<text x="488" y="2854" class="body">derives the commander's intent;</text>
+<text x="488" y="2854" class="body">uses the commander's intent;</text>
 <text x="488" y="2874" class="body">translates intent and design</text>
 <text x="488" y="2894" class="body">requirements into the ticket pool</text>
 </g>

@@ -97,6 +97,10 @@ for element in body:
  elif tag=='path':keep=path_min_y(element.get('d',''))>=2791
  if keep:
   original=copy.deepcopy(element);original.tail=None
+  if tag=='g' and original.get('id')=='arch':
+   for t in original.iter():
+    if t.text=='derives the commander’s intent;':t.text='uses the commander’s intent;'
+    if t.text=="derives the commander's intent;":t.text="uses the commander's intent;"
   if tag=='text':
    if original.get('x')=='8' and (original.text or '').isdigit():continue
    old_ref=(original.text or '').strip()
