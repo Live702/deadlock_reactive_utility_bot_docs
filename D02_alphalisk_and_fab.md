@@ -69,7 +69,7 @@ These labels identify the project records that carry the work between people, in
 
 ### Development flow
 
-[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-development-flow-rows.svg)](diagrams/alphalisk-development-flow-rows.svg)
+[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-development-flow-side-exits.svg)](diagrams/alphalisk-development-flow-side-exits.svg)
 
 ### Applying the flow to the bot
 
