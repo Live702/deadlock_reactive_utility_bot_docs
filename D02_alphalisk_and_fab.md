@@ -49,11 +49,13 @@ The workspace is recorded through three complementary mechanisms:
 | `workspaces.md` | The coordinating driver, member instance numbers and shared mailbox location. |
 | `command/mailbox/` and its scripts | Assignments, technical questions, findings and review reports exchanged between agents. |
 
+The **front man** handles the developer’s conversation while ARCH coordinates ongoing work. Separate, visible instances let the developer follow each role and choose the model used for it.
+
 An agent uses those records to find its role and collaborators, then follows the project’s intent, specifications and current work records. Messages carry coordination; the design and work records preserve the information needed to continue the project.
 
 ### A connected development process
 
-The attending developer and the agent fleet refine the conception through discussion, existing knowledge and research when needed. When implementation appears attainable, a commander’s intent is captured and the developer decides whether to approve development. ARCH plans from that intent and the shared knowledge. A **chug** is an authorized period of work containing several **sprints**, each taking a batch of tickets. Review can refine the design or confirm that the existing intent has been fulfilled.
+The attending developer and the agent fleet refine the conception through discussion, existing knowledge and research when needed. When implementation appears attainable, the developer decides whether to approve development. ARCH then requests a commander’s intent (CI), brings it into discussion for refinement and plans the work from the agreed intent and shared knowledge. A **chug** is an authorized period of work containing several **sprints**, each taking a batch of tickets. Review can refine the design or confirm that the existing intent has been fulfilled.
 
 ### Record types used in this flow
 
@@ -77,7 +79,7 @@ These labels identify the project records that carry the work between people, in
 
 **fig.2 — Alphalisk ideation, approval and development**
 
-[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-ideation-cut-3.svg)](diagrams/alphalisk-ideation-cut-3.svg)
+[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-ideation-cut-4.svg)](diagrams/alphalisk-ideation-cut-4.svg)
 
 ### Applying the flow to the bot
 
