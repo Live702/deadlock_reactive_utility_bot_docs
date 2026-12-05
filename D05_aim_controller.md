@@ -46,6 +46,10 @@ The first custom controller designed its own aim and sight checks. **Option B** 
 
 
 
+<span id="fig-8"></span>
+
+**fig.8 — Native aim and reconstruction paths**
+
 [![The direct native call and the separate reconstruction path](diagrams/native-bridge-and-reconstruction.svg)](diagrams/native-bridge-and-reconstruction.svg)
 
 ## Where the work got to

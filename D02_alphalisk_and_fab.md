@@ -33,6 +33,10 @@ The attending developer intentionally narrowed the later baseline to **6v6 Infer
 
 An **instance** is an agent conversation with a durable identity that can be resumed. A **workspace** is the named set of instances working together on an effort, with a coordinating driver and a shared mailbox. The project used that arrangement to keep conversation, implementation, research and review moving together.
 
+<span id="fig-1"></span>
+
+**fig.1 — The Deadlock bot workspace**
+
 [![The Deadlock bot workspace team map: USER, conversation front N3, coordinator N1, reviewer N2, measurement agent N9 and implementation and research instances N4 to N8](diagrams/historical-workspace-team-map.svg)](diagrams/historical-workspace-team-map.svg)
 
 This map records the team arrangement on **27 November 2026**. N3 handled conversation with the attending developer; N1 coordinated the work; N2 reviewed candidates and evidence; N9 measured the results. N4–N8 implemented and researched the bot. The dashed links identify earlier agents retained for advice. It explains the project’s working arrangement at that stage; instance availability is checked separately when resuming work.
@@ -69,11 +73,19 @@ These labels identify the project records that carry the work between people, in
 
 ### Development flow
 
-[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-ideation-cut-2.svg)](diagrams/alphalisk-ideation-cut-2.svg)
+<span id="fig-2"></span>
+
+**fig.2 — Alphalisk ideation, approval and development**
+
+[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-ideation-cut-3.svg)](diagrams/alphalisk-ideation-cut-3.svg)
 
 ### Applying the flow to the bot
 
 The following diagram updates the attending developer’s original bot-development loop. Diagnosis branches into scoring, behavior rules, movement and aim, or game integration. A correction becomes a testable candidate; testing then produces both human observations and recorded evidence for the next diagnosis.
+
+<span id="fig-3"></span>
+
+**fig.3 — The bot development and testing loop**
 
 [![The updated bot development loop: root-cause analysis branches into scoring, behavior, controllers and integration, converges on implementation and a custom match, then splits into user testing and diagnostic capture before evidence review feeds the next correction](diagrams/bot-behavior-refinement-flow.svg)](diagrams/bot-behavior-refinement-flow.svg)
 

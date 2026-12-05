@@ -32,6 +32,10 @@ The retained model distinguishes a raw diagnostic snapshot from a policy input. 
 
 Diagnostics also recorded reactive utility calculations, candidate scores and the selected action. The captured detail varied by build and enabled settings.
 
+<span id="fig-5"></span>
+
+**fig.5 — Perception and diagnostic inputs**
+
 [![Game observations feed perception and reactive utility; diagnostic logs capture server snapshots, utility calculations and scores, and execution results](diagrams/perception-inputs.svg)](diagrams/perception-inputs.svg)
 
 The modular contracts also carry observations about the bot itself, public map geometry, range and route assessments, and movement, aim and combat outcomes. The shared `ObservationSnapshot` groups those messages; some historical code still used the legacy model alongside these contracts.
@@ -55,6 +59,10 @@ A **lane** is a route through the map; a **wave** is a group of lane troopers. *
 The source's lane-defense sequence is **Guardian**, **Walker**, then **T3**, its shorthand for tier-three lane/base defenses. **Shrines** and the **Patron** are shared base objectives, with the Patron the final objective. **Mid Boss** is a neutral team objective, and the **Urn** is a carry-and-deliver objective. **Sinners** is a resource label preserved from the source whose exact object was not conclusively identified in that record.
 
 Read the outline as three connected questions: which phase am I in, where is safe, and which actions should I consider now?
+
+<span id="fig-6"></span>
+
+**fig.6 — The developer’s starting meta flow**
 
 ```
 Which phase am I in?
@@ -121,6 +129,10 @@ The decision cycle has four parts:
 2. **Build candidates.** Use the meta and the current situation to list relevant actions at specific locations or targets.
 3. **Compare.** Score the candidates with the shared model, accounting for their value, travel and danger. The meta's stated preferences must be reflected in those comparisons.
 4. **Act and reconsider.** Send the chosen intent to movement, aim and other execution modules. Revisit it as conditions change, while preserving enough state to continue useful work and avoid **oscillation**, repeated unnecessary switching between actions or positions.
+
+<span id="fig-7"></span>
+
+**fig.7 — The reactive utility decision cycle**
 
 [![How candidates, scores, execution and new observations form the utility decision cycle](diagrams/reactive-utility-selection-cycle.svg)](diagrams/reactive-utility-selection-cycle.svg)
 

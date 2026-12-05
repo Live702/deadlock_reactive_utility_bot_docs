@@ -42,6 +42,10 @@ The later integration disabled the game's AI switches, but it did not stop the b
 
 
 
+<span id="fig-9"></span>
+
+**fig.9 — Historical movement controllers**
+
 [![Historical custom and delegated movement arrangements](diagrams/historical-movement-paths.svg)](diagrams/historical-movement-paths.svg)
 
 Our route follower could walk bots down a lane, advance through waypoints, slow near a destination and stop on arrival.

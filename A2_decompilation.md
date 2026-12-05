@@ -61,6 +61,10 @@ A **build** identifies a particular compiled game version. Addresses and field l
 
 The [diagram atlas](D03_how_our_code_reaches_the_game.md#process-and-interfaces) shows how code reading, offline comparison and in-game observation support different conclusions. The [worked utility equations](D04_perception_reactive_utility_and_meta.md#how-the-utility-equations-work) describe our own implemented decision model separately from these candidate readings of Valve's model.
 
+<span id="fig-11"></span>
+
+**fig.11 — Reconstruction evidence**
+
 [![How code reading, offline comparisons and live tests establish different scopes of evidence](diagrams/reconstruction-evidence-stages.svg)](diagrams/reconstruction-evidence-stages.svg)
 
 ## What the comparisons established

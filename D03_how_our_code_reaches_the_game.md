@@ -36,6 +36,10 @@ Deadworks provides both lower-level input access and higher-level orders. A high
 
 A **process** is the operating-system container in which the server runs. All loaded code shares its virtual address space. **Native code** is compiled machine code; **managed code** runs under .NET’s managed-memory rules. A C# loader can load and call a native C++ library in the same process. Their objects still have different layout and lifetime rules.
 
+<span id="fig-4"></span>
+
+**fig.4 — Process containment and game interfaces**
+
 [![Historical containment and named interfaces, run 183 on build 6883](diagrams/historical-run183-containment-interfaces.svg)](diagrams/historical-run183-containment-interfaces.svg)
 
 This figure describes the historical managed-plugin configuration. The later native adapter is an additional library in that same process. [Full-size figure](diagrams/historical-run183-containment-interfaces.svg).

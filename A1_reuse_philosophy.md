@@ -43,6 +43,10 @@ The selected reconstruction direction puts the relevant state and calculations i
 
 ## The intended module boundary
 
+<span id="fig-10"></span>
+
+**fig.10 — Modular responsibilities**
+
 [![Perception, decisions and execution adapters as separate responsibilities](diagrams/intended-modular-architecture.svg)](diagrams/intended-modular-architecture.svg)
 
 Perception reports what is observed and what execution can currently do. Reactive utility compares the available actions. Movement and aim carry out the chosen intent and report progress or outcomes. This boundary allows an execution implementation to be investigated without silently changing the decision model.

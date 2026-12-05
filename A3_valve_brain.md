@@ -28,6 +28,10 @@ Valve’s bot brain combines several responsibilities. It gathers conditions, ch
 
 A **condition** is a fact relevant to the current behavior, such as being silenced or able to use a zipline. A **schedule** is an ordered group of tasks for an activity. A task can request a path, wait for travel or perform another step. The **scheduler** advances those tasks and selects another schedule when the current one ends, fails or is interrupted.
 
+<span id="fig-12"></span>
+
+**fig.12 — Valve brain tasks and execution**
+
 [![Valve brain decisions, tasks and their execution dependencies](diagrams/valve-brain-task-cycle.svg)](diagrams/valve-brain-task-cycle.svg)
 
 The candidate reading describes schedule selection as an ordered, first-matching rule ladder. That differs from reactive utility, where available actions compete through scores. Both need state and observations, but they choose behavior differently.

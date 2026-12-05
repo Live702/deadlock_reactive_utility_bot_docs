@@ -32,6 +32,21 @@ RM.prov.grounding: Existing project documentation, retained bot/code-r2 source a
 3. [Appendix: Valve’s brain and the replica](A3_valve_brain.md)
 
 
+## Figures
+
+- [fig.1 — The Deadlock bot workspace](D02_alphalisk_and_fab.md#fig-1)
+- [fig.2 — Alphalisk ideation, approval and development](D02_alphalisk_and_fab.md#fig-2)
+- [fig.3 — The bot development and testing loop](D02_alphalisk_and_fab.md#fig-3)
+- [fig.4 — Process containment and game interfaces](D03_how_our_code_reaches_the_game.md#fig-4)
+- [fig.5 — Perception and diagnostic inputs](D04_perception_reactive_utility_and_meta.md#fig-5)
+- [fig.6 — The developer’s starting meta flow](D04_perception_reactive_utility_and_meta.md#fig-6)
+- [fig.7 — The reactive utility decision cycle](D04_perception_reactive_utility_and_meta.md#fig-7)
+- [fig.8 — Native aim and reconstruction paths](D05_aim_controller.md#fig-8)
+- [fig.9 — Historical movement controllers](D06_movement_controller.md#fig-9)
+- [fig.10 — Modular responsibilities](A1_reuse_philosophy.md#fig-10)
+- [fig.11 — Reconstruction evidence](A2_decompilation.md#fig-11)
+- [fig.12 — Valve brain tasks and execution](A3_valve_brain.md#fig-12)
+
 ## Supplemental references
 
 1. [Full Deadlock bot Markdown manifest](reference/R1_deadlock_bot_markdown_manifest.md)
