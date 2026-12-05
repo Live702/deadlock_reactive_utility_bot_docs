@@ -4,7 +4,7 @@ import json,re,xml.etree.ElementTree as E
 R=Path(__file__).resolve().parents[2]
 entries=[
 ('D02_alphalisk_and_fab.md','historical-workspace-team-map.svg','The Deadlock bot workspace'),
-('D02_alphalisk_and_fab.md','alphalisk-flow-cut-9.svg','Alphalisk ideation, approval and development'),
+('D02_alphalisk_and_fab.md','alphalisk-flow-cut-10.svg','Alphalisk ideation, approval and development'),
 ('D02_alphalisk_and_fab.md','bot-behavior-refinement-flow.svg','The bot development and testing loop'),
 ('D03_how_our_code_reaches_the_game.md','historical-run183-containment-interfaces.svg','Process containment and game interfaces'),
 ('D04_perception_reactive_utility_and_meta.md','perception-inputs.svg','Perception and diagnostic inputs'),
@@ -17,7 +17,7 @@ entries=[
 ('A3_valve_brain.md','valve-brain-task-cycle.svg','Valve brain tasks and execution'),
 ]
 # The new main diagram replaces its previous cut; old assets are preserved.
-p=R/'D02_alphalisk_and_fab.md';s=p.read_text().replace('diagrams/alphalisk-ideation-cut-2.svg','diagrams/alphalisk-flow-cut-9.svg');p.write_text(s)
+p=R/'D02_alphalisk_and_fab.md';s=p.read_text().replace('diagrams/alphalisk-ideation-cut-2.svg','diagrams/alphalisk-flow-cut-10.svg');p.write_text(s)
 for n,(page,asset,name) in enumerate(entries,1):
  p=R/page;s=p.read_text();label=f'fig.{n} — {name}';caption=f'<span id="fig-{n}"></span>\n\n**{label}**\n\n'
  if asset:
