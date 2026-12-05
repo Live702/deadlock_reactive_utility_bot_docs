@@ -8,6 +8,16 @@
 <text x="40" y="76" class="title">Alphalisk — Development flow, one major item per row</text>
 <text x="40" y="104" class="sub">USER changes the design and requirements. ARCH changes the tickets. Records persist so any instance can resume.</text>
 <path d="M32 124H1408" stroke="var(--border-subtle)"/>
+<rect x="40" y="138" width="1360" height="160" rx="14" fill="var(--background-secondary)" stroke="var(--border-subtle)"/>
+<path d="M60 170H106" class="e main"/><text x="116" y="175" class="el">forward work</text>
+<path d="M290 170H336" class="e sec"/><text x="346" y="175" class="el">voice</text>
+<path d="M470 170H516" class="e fb"/><text x="526" y="175" class="el">feedback and records</text>
+<path d="M760 170H806" class="e diag"/><text x="816" y="175" class="el">intent not yet met</text>
+<path d="M1040 170H1086" class="e done"/><text x="1096" y="175" class="el">acceptance path</text>
+<text x="60" y="214" class="body">Gold mono names are Markdown record types. Tickets, sprints, code, tests, runs and replays are work and evidence, not record types.</text>
+<text x="60" y="238" class="body">Every box joins the flow; the chug frame is entered from ARCH, the center of excellence and the audit, and leaves through its records and evidence.</text>
+<text x="60" y="262" class="body">The bot-specific testing loop (root cause, fix, match, annotated review) is drawn separately below.</text>
+<g id="development-flow" transform="translate(0 180)">
 <rect x="40" y="138" width="380" height="3470" rx="14" fill="var(--background-secondary)" stroke="var(--border-subtle)"/>
 <text x="58" y="162" class="lane">USER  ·  at the desk or away</text>
 <rect x="450" y="138" width="490" height="3470" rx="14" fill="var(--background-secondary)" stroke="var(--border-subtle)"/>
@@ -123,7 +133,7 @@
 <text x="450" y="322" class="el" text-anchor="start">speaks</text>
 <path d="M920 420H955V510H1185V540" class="e main"/>
 <text x="1030" y="502" class="el" text-anchor="start">preserves</text>
-<path d="M470 420H438V810H470" class="e main"/>
+<path d="M470 420H438V790H470" class="e main"/>
 <text x="448" y="725" class="el" text-anchor="start">questions to answer</text>
 <path d="M990 615H955V720H695V750" class="e main"/>
 <text x="930" y="712" class="el" text-anchor="start">informs</text>
@@ -159,8 +169,8 @@
 <path d="M60 3030H34V215H60" class="e fb"/>
 <text x="70" y="1180" class="el" text-anchor="start">needs more</text>
 <text x="70" y="1196" class="el" text-anchor="start">dialogue</text>
-<path d="M60 3080H48V810H470" class="e fb"/>
-<text x="70" y="802" class="el" text-anchor="start">needs research</text>
+<path d="M60 3080H48V830H470" class="e fb"/>
+<text x="70" y="822" class="el" text-anchor="start">needs research</text>
 <path d="M400 3055H438V1685H470" class="e fb"/>
 <text x="448" y="2805" class="el" text-anchor="start">ARCH re-plans</text>
 <text x="448" y="2821" class="el" text-anchor="start">from the new</text>
@@ -172,13 +182,5 @@
 <text x="964" y="3396" class="yn">NO</text><text x="964" y="3414" class="el">continue authorized work</text>
 <path d="M695 3440V3500" class="e done"/>
 <text x="705" y="3478" class="yn">YES</text>
-<rect x="40" y="3630" width="1360" height="160" rx="14" fill="var(--background-secondary)" stroke="var(--border-subtle)"/>
-<path d="M60 3662H106" class="e main"/><text x="116" y="3667" class="el">forward work</text>
-<path d="M290 3662H336" class="e sec"/><text x="346" y="3667" class="el">voice</text>
-<path d="M470 3662H516" class="e fb"/><text x="526" y="3667" class="el">feedback and records</text>
-<path d="M760 3662H806" class="e diag"/><text x="816" y="3667" class="el">intent not yet met</text>
-<path d="M1040 3662H1086" class="e done"/><text x="1096" y="3667" class="el">acceptance path</text>
-<text x="60" y="3706" class="body">Gold mono names are Markdown record types. Tickets, sprints, code, tests, runs and replays are work and evidence, not record types.</text>
-<text x="60" y="3730" class="body">Every box joins the flow; the chug frame is entered from ARCH, the center of excellence and the audit, and leaves through its records and evidence.</text>
-<text x="60" y="3754" class="body">The bot-specific testing loop (root cause, fix, match, annotated review) is drawn separately below.</text>
+</g>
 </svg>

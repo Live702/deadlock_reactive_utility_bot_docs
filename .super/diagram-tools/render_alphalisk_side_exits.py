@@ -30,6 +30,17 @@ a('<text x="40" y="40" class="eyebrow">DEADLOCK BOT / ALPHALISK DEVELOPMENT FLOW
 a('<text x="40" y="76" class="title">Alphalisk — Development flow, one major item per row</text>')
 a('<text x="40" y="104" class="sub">USER changes the design and requirements. ARCH changes the tickets. Records persist so any instance can resume.</text>')
 a('<path d="M32 124H1408" stroke="var(--border-subtle)"/>')
+# key at the top
+y = 138
+a(f'<rect x="40" y="{y}" width="1360" height="160" rx="14" fill="var(--background-secondary)" stroke="var(--border-subtle)"/>')
+for (cls, lab), x in zip([('main','forward work'),('sec','voice'),('fb','feedback and records'),('diag','intent not yet met'),('done','acceptance path')], (60, 290, 470, 760, 1040)):
+    a(f'<path d="M{x} {y+32}H{x+46}" class="e {cls}"/><text x="{x+56}" y="{y+37}" class="el">{escape(lab)}</text>')
+for i, n in enumerate(['Gold mono names are Markdown record types. Tickets, sprints, code, tests, runs and replays are work and evidence, not record types.',
+                       'Every box joins the flow; the chug frame is entered from ARCH, the center of excellence and the audit, and leaves through its records and evidence.',
+                       'The bot-specific testing loop (root cause, fix, match, annotated review) is drawn separately below.']):
+    a(f'<text x="60" y="{y+76+i*24}" class="body">{escape(n)}</text>')
+a('<g id="development-flow" transform="translate(0 180)">')
+
 # columns
 for x, w, name in [(40, 380, 'USER  ·  at the desk or away'), (450, 490, 'INSTANCES  ·  N3 voice front, N1 ARCH, servitors'), (970, 430, 'MARKDOWN RECORDS  ·  persist across sessions')]:
     a(f'<rect x="{x}" y="138" width="{w}" height="3470" rx="14" fill="var(--background-secondary)" stroke="var(--border-subtle)"/>')
@@ -81,7 +92,7 @@ card('done', 470, 3500, 450, 90, 'USER I THINK IM DONE', ["acceptance stays USER
 # ---- edges: same relationships as N2's baseline, routed through distinct rows.
 edge('dialogue','front','M400 240H435V330H695V360','sec','speaks',450,322)
 edge('front','conv','M920 420H955V510H1185V540','main','preserves',1030,502)
-edge('front','research','M470 420H438V810H470','main','questions to answer',448,725)
+edge('front','research','M470 420H438V790H470','main','questions to answer',448,725)
 edge('conv','research','M990 615H955V720H695V750','main','informs',930,712)
 edge('research','coe','M920 810H955V900H1185V930','main','builds',1060,892)
 edge('research','mvp','M695 870V1220','main')
@@ -102,7 +113,7 @@ a('<text x="240" y="2955" class="yn">YES</text>')
 edge('newinfo','audit','M400 2880H695V3190','done')
 a('<text x="452" y="2872" class="yn">NO</text><text x="480" y="2872" class="el">accepted, nothing new</text>')
 edge('change','dialogue','M60 3030H34V215H60','fb','needs more\ndialogue',70,1180)
-edge('change','research','M60 3080H48V810H470','fb','needs research',70,802)
+edge('change','research','M60 3080H48V830H470','fb','needs research',70,822)
 edge('change','arch','M400 3055H438V1685H470','fb','ARCH re-plans\nfrom the new\nrequirements',448,2805)
 edge('memory','audit','M990 2270H975V3245H920','fb','what remains',985,3030)
 edge('audit','fulfilled','M695 3300V3360','done')
@@ -111,15 +122,7 @@ a('<text x="964" y="3396" class="yn">NO</text><text x="964" y="3414" class="el">
 edge('fulfilled','done','M695 3440V3500','done')
 a('<text x="705" y="3478" class="yn">YES</text>')
 
-# legend
-y = 3630
-a(f'<rect x="40" y="{y}" width="1360" height="160" rx="14" fill="var(--background-secondary)" stroke="var(--border-subtle)"/>')
-for (cls, lab), x in zip([('main','forward work'),('sec','voice'),('fb','feedback and records'),('diag','intent not yet met'),('done','acceptance path')], (60, 290, 470, 760, 1040)):
-    a(f'<path d="M{x} {y+32}H{x+46}" class="e {cls}"/><text x="{x+56}" y="{y+37}" class="el">{escape(lab)}</text>')
-for i, n in enumerate(['Gold mono names are Markdown record types. Tickets, sprints, code, tests, runs and replays are work and evidence, not record types.',
-                       'Every box joins the flow; the chug frame is entered from ARCH, the center of excellence and the audit, and leaves through its records and evidence.',
-                       'The bot-specific testing loop (root cause, fix, match, annotated review) is drawn separately below.']):
-    a(f'<text x="60" y="{y+76+i*24}" class="body">{escape(n)}</text>')
+a('</g>')
 a('</svg>')
 open(OUT, 'w', encoding='utf-8').write('\n'.join(out))
 
