@@ -55,7 +55,7 @@ An agent uses those records to find its role and collaborators, then follows the
 
 ### A connected development process
 
-The attending developer and the agent fleet refine the conception through discussion, existing knowledge and research when needed. **Tasking follows ideation:** the developer asks ARCH to draft a commander’s intent (CI), a statement of the user’s target goal and intended outcome—where the work must lead. The developer reviews, directly edits or requests revisions to the CI, then approves it before implementation begins. ARCH plans from that approved CI and the shared knowledge. A **chug** is an authorized period of work containing several **sprints**, each taking a batch of tickets.
+The attending developer and the agent fleet refine the conception through discussion, existing knowledge and research when needed. **Tasking follows ideation:** the developer asks ARCH to draft a commander’s intent (CI), a statement of the user’s target goal and intended outcome—where the work must lead. The developer reviews, directly edits or requests revisions to the CI, then approves it before implementation begins. ARCH plans from that approved CI and the shared knowledge. A **chug** is the period for which the attending developer sets the agents to work. **Sprints** organize batches of tickets and can continue across chugs; their state persists when work is interrupted. Agents test and review their work, then surface a candidate when it is ready for user review.
 
 ### Record types used in this flow
 
@@ -79,7 +79,7 @@ These labels identify the project records that carry the work between people, in
 
 **fig.2 — Alphalisk ideation, approval and development**
 
-[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-flow-cut-11.svg)](diagrams/alphalisk-flow-cut-11.svg)
+[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-flow-cut-12.svg)](diagrams/alphalisk-flow-cut-12.svg)
 
 ### Applying the flow to the bot
 
