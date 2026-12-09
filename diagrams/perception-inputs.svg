@@ -4,8 +4,8 @@ text{font-family:Inter,"IBM Plex Sans",Arial,sans-serif;fill:var(--text-primary)
 <text x="40" y="42" class="eyebrow">DEADLOCK BOT / PERCEPTION · DECISION · EXECUTION</text>
 <text x="40" y="85" class="title">From game observations to action — and an explainable record</text>
 <text x="40" y="119" class="body">The decision path drives the bot. Diagnostics capture what it observed, calculated and did.</text>
-<rect x="110" y="158" width="1290" height="110" rx="17" fill="var(--background-panel)" stroke="var(--border-default)" />
-<text x="137" y="197" class="head">Game observations</text>
+<rect x="110" y="158" width="1290" height="110" rx="17" fill="var(--background-secondary)" stroke="var(--accent-teal)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="var(--border-default)" />
+<rect x="111.0" y="159.0" width="1288.0" height="108.0" rx="16.0" fill="var(--accent-teal)" opacity="0.34" data-shading-layer="containment-color-pass" pointer-events="none" /><text x="137" y="197" class="head">Game observations</text>
 <text x="137" y="233" class="body">Entities, the bot’s state, public map information and collision queries</text>
 <text x="110" y="306" class="eyebrow">DECISION AND EXECUTION</text>
 <rect x="960" y="330" width="440" height="705" rx="20" fill="var(--background-inset)" stroke="var(--accent-violet)" data-shading-original-fill="var(--background-tertiary)" data-shading-original-stroke="var(--border-default)" />
@@ -22,43 +22,43 @@ text{font-family:Inter,"IBM Plex Sans",Arial,sans-serif;fill:var(--text-primary)
 <path d="M850 940H984" class="capture" />
 <text x="864" y="926" class="small">log results</text>
 <path d="M110 925H55V415H104" class="feedback" />
-<rect x="110" y="330" width="740" height="170" rx="17" fill="var(--background-panel)" stroke="var(--border-default)" />
-<rect x="133" y="350" width="45" height="31" rx="8" fill="var(--background-inset)" stroke="none" />
+<rect x="110" y="330" width="740" height="170" rx="17" fill="var(--background-secondary)" stroke="var(--accent-moss)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="var(--border-default)" />
+<rect x="111.0" y="331.0" width="738.0" height="168.0" rx="16.0" fill="var(--accent-moss)" opacity="0.34" data-shading-layer="containment-color-pass" pointer-events="none" /><rect x="133" y="350" width="45" height="31" rx="8" fill="var(--background-inset)" stroke="none" />
 <text x="142" y="372" class="badge">01</text>
 <text x="194" y="374" class="head">Policy perception</text>
 <text x="135" y="413" class="body">Admit the observations the bot may use.</text>
 <text x="135" y="442" class="body">Assess visibility, range and reachable shots.</text>
 <text x="135" y="475" class="mono">PolicyFrame · ObservationSnapshot</text>
-<rect x="110" y="585" width="740" height="170" rx="17" fill="var(--background-panel)" stroke="var(--border-default)" />
-<rect x="133" y="605" width="45" height="31" rx="8" fill="var(--background-inset)" stroke="none" />
+<rect x="110" y="585" width="740" height="170" rx="17" fill="var(--background-secondary)" stroke="var(--accent-blue)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="var(--border-default)" />
+<rect x="111.0" y="586.0" width="738.0" height="168.0" rx="16.0" fill="var(--accent-blue)" opacity="0.34" data-shading-layer="containment-color-pass" pointer-events="none" /><rect x="133" y="605" width="45" height="31" rx="8" fill="var(--background-inset)" stroke="none" />
 <text x="142" y="627" class="badge">02</text>
 <text x="194" y="629" class="head">Reactive utility</text>
 <text x="135" y="668" class="body">Build candidates and calculate their scores.</text>
 <text x="135" y="697" class="body">Compare available actions and choose one.</text>
 <text x="135" y="730" class="mono">Candidate → calculation → score → choice</text>
-<rect x="110" y="840" width="740" height="170" rx="17" fill="var(--background-panel)" stroke="var(--border-default)" />
-<rect x="133" y="860" width="45" height="31" rx="8" fill="var(--background-inset)" stroke="none" />
+<rect x="110" y="840" width="740" height="170" rx="17" fill="var(--background-secondary)" stroke="var(--accent-copper)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="var(--border-default)" />
+<rect x="111.0" y="841.0" width="738.0" height="168.0" rx="16.0" fill="var(--accent-copper)" opacity="0.34" data-shading-layer="containment-color-pass" pointer-events="none" /><rect x="133" y="860" width="45" height="31" rx="8" fill="var(--background-inset)" stroke="none" />
 <text x="142" y="882" class="badge">03</text>
 <text x="194" y="884" class="head">Movement and aim</text>
 <text x="135" y="923" class="body">Turn the chosen intent into character inputs.</text>
 <text x="135" y="952" class="body">Return progress, failures and outcomes.</text>
 <text x="135" y="985" class="mono">Destination / target → movement / view / buttons</text>
-<rect x="990" y="385" width="380" height="115" rx="13" fill="var(--background-hover)" stroke="var(--border-default)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="var(--border-default)" />
-<rect x="991.0" y="386.0" width="378.0" height="113.0" rx="12.0" fill="var(--accent-violet)" opacity="0.09" data-shading-layer="containment-color-pass" pointer-events="none" /><rect x="990" y="403" width="3" height="79" rx="1.5" fill="var(--background-panel)" />
+<rect x="990" y="385" width="380" height="115" rx="13" fill="var(--background-secondary)" stroke="var(--accent-violet)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="var(--border-default)" />
+<rect x="991.0" y="386.0" width="378.0" height="113.0" rx="12.0" fill="var(--accent-violet)" opacity="0.24" data-shading-layer="containment-color-pass" pointer-events="none" /><rect x="990" y="403" width="3" height="79" rx="1.5" fill="var(--accent-violet)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="none" />
 <text x="1009" y="417" class="body">Observed game state</text>
 <text x="1009" y="447" class="body">Broad server snapshots</text>
 <text x="1009" y="473" class="body">and investigation logs.</text>
-<rect x="990" y="640" width="380" height="115" rx="13" fill="var(--background-hover)" stroke="var(--border-default)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="var(--border-default)" />
-<rect x="991.0" y="641.0" width="378.0" height="113.0" rx="12.0" fill="var(--accent-violet)" opacity="0.09" data-shading-layer="containment-color-pass" pointer-events="none" /><rect x="990" y="658" width="3" height="79" rx="1.5" fill="var(--background-panel)" />
+<rect x="990" y="640" width="380" height="115" rx="13" fill="var(--background-secondary)" stroke="var(--accent-violet)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="var(--border-default)" />
+<rect x="991.0" y="641.0" width="378.0" height="113.0" rx="12.0" fill="var(--accent-violet)" opacity="0.24" data-shading-layer="containment-color-pass" pointer-events="none" /><rect x="990" y="658" width="3" height="79" rx="1.5" fill="var(--accent-violet)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="none" />
 <text x="1009" y="672" class="body">Utility calculations</text>
 <text x="1009" y="702" class="body">Calculation details, scores</text>
 <text x="1009" y="728" class="body">and the selected action.</text>
-<rect x="990" y="895" width="380" height="115" rx="13" fill="var(--background-hover)" stroke="var(--border-default)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="var(--border-default)" />
-<rect x="991.0" y="896.0" width="378.0" height="113.0" rx="12.0" fill="var(--accent-violet)" opacity="0.09" data-shading-layer="containment-color-pass" pointer-events="none" /><rect x="990" y="913" width="3" height="79" rx="1.5" fill="var(--background-panel)" />
+<rect x="990" y="895" width="380" height="115" rx="13" fill="var(--background-secondary)" stroke="var(--accent-violet)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="var(--border-default)" />
+<rect x="991.0" y="896.0" width="378.0" height="113.0" rx="12.0" fill="var(--accent-violet)" opacity="0.24" data-shading-layer="containment-color-pass" pointer-events="none" /><rect x="990" y="913" width="3" height="79" rx="1.5" fill="var(--accent-violet)" data-shading-original-fill="var(--background-panel)" data-shading-original-stroke="none" />
 <text x="1009" y="927" class="body">Execution evidence</text>
 <text x="1009" y="957" class="body">Progress, movement, aim</text>
 <text x="1009" y="983" class="body">and available outcomes.</text>
 <text x="110" y="1068" class="small">Execution feedback informs the next observation and decision.</text>
 <path d="M40 1090H1400" stroke="var(--border-default)" />
 <text x="40" y="1120" class="small">Captured detail varies by build and enabled diagnostics. Broad snapshots are for investigation.</text>
-<rect x="110" y="350" width="3" height="130" rx="1.5" fill="var(--accent-moss)" /><rect x="110" y="605" width="3" height="130" rx="1.5" fill="var(--accent-blue)" /><rect x="110" y="860" width="3" height="130" rx="1.5" fill="var(--accent-copper)" /><rect x="990" y="405" width="3" height="75" rx="1.5" fill="var(--accent-teal)" /><rect x="990" y="660" width="3" height="75" rx="1.5" fill="var(--accent-gold)" /><rect x="990" y="915" width="3" height="75" rx="1.5" fill="var(--accent-copper)" /></svg>
+<rect x="110" y="350" width="3" height="130" rx="1.5" fill="var(--accent-moss)" data-shading-original-fill="var(--accent-moss)" data-shading-original-stroke="none" /><rect x="110" y="605" width="3" height="130" rx="1.5" fill="var(--accent-blue)" data-shading-original-fill="var(--accent-blue)" data-shading-original-stroke="none" /><rect x="110" y="860" width="3" height="130" rx="1.5" fill="var(--accent-copper)" data-shading-original-fill="var(--accent-copper)" data-shading-original-stroke="none" /><rect x="990" y="405" width="3" height="75" rx="1.5" fill="var(--accent-violet)" data-shading-original-fill="var(--accent-teal)" data-shading-original-stroke="none" /><rect x="990" y="660" width="3" height="75" rx="1.5" fill="var(--accent-violet)" data-shading-original-fill="var(--accent-gold)" data-shading-original-stroke="none" /><rect x="990" y="915" width="3" height="75" rx="1.5" fill="var(--accent-violet)" data-shading-original-fill="var(--accent-copper)" data-shading-original-stroke="none" /></svg>

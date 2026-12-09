@@ -62,4 +62,10 @@ The Alphalisk surface pass also creates centered 30 px column titles and separat
 
 USER approved the refined diagram set on 9 December 2026. All eleven current SVGs and the fig.6 outline are in their original chapter locations. After the final review fixes, USER approved removing N0. Its saved source is in `.super/pre2026.12.09-14.57.14-n0-final-approval`. The eleven SVGs and fig.6 outline are verified in their original chapter locations; current portal navigation skips N0.
 
-N02 (`N02_all_current_diagrams.md`), immediately after Overview, collects only the current twelve figures for palette review. It shares chapter SVG assets; no old versions are shown. Per USER’s instruction, make a local Git commit after each completed set of documentation changes.
+N02 (`N02_all_current_diagrams.md`), immediately after Overview, collects only the current twelve figures for palette review. It shares chapter SVG assets. USER’s subsequent palette review adds the immediately preceding versions beside the six minimal revisions. Per USER’s instruction, make a local Git commit after each completed set of documentation changes.
+
+### Minimal semantic palette pass
+
+The surface pass now also applies `CARD_PALETTES` to the six figures selected during N02 review: workspace, bot development loop, perception/diagnostics, reactive utility cycle, reconstruction evidence, and Valve brain tasks. It changes surface fills, family borders, existing badges and accent stripes only. The other reviewed figures retain their previous treatment. The evidence cylinder keeps its shape and receives the evidence-family tint. Repeating the pass is stable.
+
+Before-pass copies are `diagrams-original/*-before-palette-review.svg`. N02 shows those followed by the corresponding current SVGs. Its additional workspace label-fit candidate is generated from the colored current SVG and reduces only the five implementation/research role headings from 16 px to 14 px. It remains a separate review option; the chapter uses the color-only version.

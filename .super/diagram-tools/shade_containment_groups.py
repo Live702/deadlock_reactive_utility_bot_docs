@@ -5,6 +5,7 @@ Alphalisk uses role-colored cards and headings instead of full-height column pan
 31 already supplies the approved reference treatment and is intentionally untouched.
 """
 from pathlib import Path
+from copy import deepcopy
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -40,6 +41,88 @@ SCHEMES={
   frame((920,700,490,285),'copper',.24),
  ],
 }
+
+# USER's second, minimal palette pass. Positions identify existing surfaces only;
+# they never create process nodes, change labels or reroute connections.
+CARD_PALETTES={
+ 'historical-workspace-team-map.svg':{
+  (530,18):'gold', (530,130):'teal', (530,276):'blue',
+  (80,276):'violet', (930,276):'violet',
+  (48,486):'blue', (296,486):'copper', (544,486):'copper',
+  (792,486):'blue', (1040,486):'blue',
+  (48,700):'ash', (296,700):'ash', (544,700):'ash',
+ },
+ 'bot-behavior-refinement-flow.svg':{
+  (465,165):'gold', (55,415):'gold', (395,415):'blue',
+  (735,415):'copper', (1075,415):'violet', (380,710):'copper',
+  (515,995):'teal', (90,1265):'gold', (815,1265):'violet',
+  (450,1535):'blue', (90,1800):'gold', (380,2080):'violet',
+ },
+ 'perception-inputs.svg':{
+  (110,158):'teal', (110,330):'moss', (110,585):'blue',
+  (110,840):'copper', (990,385):'violet',
+  (990,640):'violet', (990,895):'violet',
+ },
+ 'reactive-utility-selection-cycle.svg':{
+  (90,175):'gold', (790,175):'moss', (350,470):'teal',
+  (220,755):'gold', (90,1070):'copper', (790,1070):'blue',
+ },
+ 'reconstruction-evidence-stages.svg':{
+  (90,180):'blue', (790,180):'blue',
+  (90,425):'gold', (790,425):'gold',
+  (90,670):'teal', (790,670):'teal',
+  (90,915):'copper', (790,915):'copper',
+ },
+ 'valve-brain-task-cycle.svg':{
+  (350,180):'moss', (350,490):'blue',
+  (350,800):'copper', (350,1110):'teal',
+ },
+}
+
+def color_cards(root,name):
+    palette=CARD_PALETTES.get(name,{})
+    if not palette:return 0
+    parents={el:parent for parent in root.iter() for el in parent}
+    matched=set()
+    for r in list(root.iter('{'+NS+'}rect')):
+        x,y,w,h=bounds(r)
+        if (x,y) not in palette or w<100 or h<60:continue
+        color=palette[(x,y)];matched.add((x,y));parent=parents[r]
+        # Replace any weaker earlier overlay on this exact surface.
+        children=list(parent);index=children.index(r)
+        if index+1<len(children) and children[index+1].get('data-shading-layer')=='containment-color-pass':
+            parent.remove(children[index+1])
+        keep_original(r)
+        r.set('fill','var(--background-secondary)')
+        r.set('stroke','var(--accent-'+color+')')
+        alpha=.16 if color=='ash' else .34
+        if name=='reconstruction-evidence-stages.svg' and x==790:alpha=.24
+        if name=='perception-inputs.svg' and x==990:alpha=.24
+        wash(parent,r,color,alpha)
+        # Match existing badges and stripes to their surface's semantic family.
+        for sibling in list(parent):
+            if sibling.tag!='{'+NS+'}rect' or sibling is r:continue
+            sx,sy,sw,sh=bounds(sibling)
+            if sx==x and sw==3 and y<sy<y+h:
+                keep_original(sibling);sibling.set('fill','var(--accent-'+color+')')
+            if parent.get('class') in ('card','map-node') and 30<=sw<=45 and sh<=31:
+                keep_original(sibling);sibling.set('stroke','var(--accent-'+color+')')
+    assert matched==set(palette),(name,set(palette)-matched)
+    # The existing evidence cylinder is a record surface, never a new box.
+    if name=='bot-behavior-refinement-flow.svg':
+        store=root.find(".//{"+NS+"}g[@class='evidence-store']")
+        assert store is not None
+        for shape in list(store):
+            if shape.tag not in ('{'+NS+'}path','{'+NS+'}ellipse'):continue
+            keep_original(shape)
+            shape.set('fill','var(--background-secondary)')
+            shape.set('stroke','var(--accent-violet)')
+            tint=deepcopy(shape)
+            tint.set('fill','var(--accent-violet)');tint.set('stroke','none')
+            tint.set('opacity','.34');tint.set('pointer-events','none')
+            tint.set('data-shading-layer','containment-color-pass')
+            store.insert(list(store).index(shape)+1,tint)
+    return len(matched)
 
 def bounds(el):
     return tuple(float(el.get(k,'0')) for k in ('x','y','width','height'))
@@ -114,7 +197,7 @@ def shade_one(name):
                 group.attrib.pop('data-bounds')
     rects=list(root.iter('{'+NS+'}rect'))
     selected={}
-    specs=SCHEMES[name]
+    specs=SCHEMES.get(name,[])
     for spec in specs:
         matches=[r for r in rects if bounds(r)==spec['bounds']]
         assert len(matches)==1,(name,spec['bounds'],len(matches))
@@ -167,11 +250,24 @@ def shade_one(name):
             if old.tag=='{'+NS+'}style' and old.get('id')==ident:root.remove(old)
         style=ET.SubElement(root,'{'+NS+'}style',{'id':ident})
         style.text='.ref,.type,.lane{fill:var(--text-secondary)}'
+    cards=color_cards(root,name)
     path.write_text(ET.tostring(root,encoding='unicode')+'\n')
-    return {'name':name,'containers':len(specs),'member_surfaces':members}
+    return {'name':name,'containers':len(specs),'member_surfaces':members,'semantic_cards':cards}
 
 def shade_all():
-    return [shade_one(name) for name in SCHEMES]
+    results=[shade_one(name) for name in dict.fromkeys([*SCHEMES,*CARD_PALETTES])]
+    # Separate review candidate; never changes the chapter's approved typography.
+    workspace=ET.parse(SVG/'historical-workspace-team-map.svg').getroot()
+    fitted=0
+    for group in workspace.iter('{'+NS+'}g'):
+        if group.get('class')!='map-node':continue
+        for text in group.findall('{'+NS+'}text'):
+            if text.get('y')=='558' and text.get('font-size')=='16':
+                text.set('font-size','14');fitted+=1
+    assert fitted==5
+    (SVG/'historical-workspace-team-map-label-fit-review.svg').write_text(
+        ET.tostring(workspace,encoding='unicode')+'\n')
+    return results
 
 if __name__=='__main__':
     for result in shade_all():print(result)

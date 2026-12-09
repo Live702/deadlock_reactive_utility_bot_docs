@@ -19,7 +19,17 @@ RM.prov.grounding: Current figures in the documentation chapters and appendices
 
 ## fig.1 — The Deadlock bot workspace
 
+**Original — before this color pass**
+
+[![fig.1 — The Deadlock bot workspace](diagrams-original/historical-workspace-team-map-before-palette-review.svg)](diagrams-original/historical-workspace-team-map-before-palette-review.svg)
+
+**Revised**
+
 [![fig.1 — The Deadlock bot workspace](diagrams/historical-workspace-team-map.svg)](diagrams/historical-workspace-team-map.svg)
+
+**Optional — role labels fitted to their cards**
+
+[![fig.1 — Workspace with fitted role labels](diagrams/historical-workspace-team-map-label-fit-review.svg)](diagrams/historical-workspace-team-map-label-fit-review.svg)
 
 
 ## fig.2 — Alphalisk ideation, approval and development
@@ -28,6 +38,12 @@ RM.prov.grounding: Current figures in the documentation chapters and appendices
 
 
 ## fig.3 — The bot development and testing loop
+
+**Original — before this color pass**
+
+[![fig.3 — The bot development and testing loop](diagrams-original/bot-behavior-refinement-flow-before-palette-review.svg)](diagrams-original/bot-behavior-refinement-flow-before-palette-review.svg)
+
+**Revised**
 
 [![fig.3 — The bot development and testing loop](diagrams/bot-behavior-refinement-flow.svg)](diagrams/bot-behavior-refinement-flow.svg)
 
@@ -38,6 +54,12 @@ RM.prov.grounding: Current figures in the documentation chapters and appendices
 
 
 ## fig.5 — Perception and diagnostic inputs
+
+**Original — before this color pass**
+
+[![fig.5 — Perception and diagnostic inputs](diagrams-original/perception-inputs-before-palette-review.svg)](diagrams-original/perception-inputs-before-palette-review.svg)
+
+**Revised**
 
 [![fig.5 — Perception and diagnostic inputs](diagrams/perception-inputs.svg)](diagrams/perception-inputs.svg)
 
@@ -84,6 +106,12 @@ What do I do? (every moment: list my options, score them, do the best one)
 
 ## fig.7 — The reactive utility decision cycle
 
+**Original — before this color pass**
+
+[![fig.7 — The reactive utility decision cycle](diagrams-original/reactive-utility-selection-cycle-before-palette-review.svg)](diagrams-original/reactive-utility-selection-cycle-before-palette-review.svg)
+
+**Revised**
+
 [![fig.7 — The reactive utility decision cycle](diagrams/reactive-utility-selection-cycle.svg)](diagrams/reactive-utility-selection-cycle.svg)
 
 
@@ -104,9 +132,21 @@ What do I do? (every moment: list my options, score them, do the best one)
 
 ## fig.11 — Reconstruction evidence
 
+**Original — before this color pass**
+
+[![fig.11 — Reconstruction evidence](diagrams-original/reconstruction-evidence-stages-before-palette-review.svg)](diagrams-original/reconstruction-evidence-stages-before-palette-review.svg)
+
+**Revised**
+
 [![fig.11 — Reconstruction evidence](diagrams/reconstruction-evidence-stages.svg)](diagrams/reconstruction-evidence-stages.svg)
 
 
 ## fig.12 — Valve brain tasks and execution
+
+**Original — before this color pass**
+
+[![fig.12 — Valve brain tasks and execution](diagrams-original/valve-brain-task-cycle-before-palette-review.svg)](diagrams-original/valve-brain-task-cycle-before-palette-review.svg)
+
+**Revised**
 
 [![fig.12 — Valve brain tasks and execution](diagrams/valve-brain-task-cycle.svg)](diagrams/valve-brain-task-cycle.svg)
