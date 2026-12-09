@@ -37,15 +37,15 @@ deadlock-bot/
   docs/                 Contents, chapters, appendices and references
     .super/             Runbooks for your LLM (program files, no subfolders)
   docviewer/            Viewer, local assets and optional reader extension
-  alphalisk/            Framework instructions and coordination tools
+  alphalisk/            Framework instructions and coordination tools (not published)
   bot/
     code/               Source repository and retained history
     setup/              Environment checks and acquisition plan
     runs/               Selected run evidence and available recordings
-  project-records/      Original bot research, intent and design records
+  project-records/      Original bot research, intent and design records (not published)
 ```
 
-As published, the bundle is these documents together with a clone of `https://github.com/Live702/deadlock_reactive_utility_bot`, whose `bot/code-r2` folder holds the source, `bot/runs-r2` the run evidence and `bot/setup-r2` the environment checks. The framework and the original project records are not part of the published bundle, and the runbooks say so where they need them. You can move or rename the bundle. Your copy's folder names may differ from the layout above, and the runbooks find each part by the names of its files rather than its folder.
+As published, the bundle is these documents together with a clone of `https://github.com/Live702/deadlock_reactive_utility_bot`, whose `bot/code-r2` folder holds the source, `bot/runs` and `bot/runs-r2` the run evidence, `bot/CODE_MAP-r4.md` the branch map and `bot/setup-r2` the environment checks. The framework (its specification is reproduced in R3) and the original project records are not part of the published bundle, and the runbooks say so where they need them. You can move or rename the bundle. Your copy's folder names may differ from the layout above, and the runbooks find each part by the names of its files rather than its folder.
 
 ## Ask your LLM to get started
 
