@@ -19,8 +19,8 @@ RM.prov.grounding: Existing project documentation, retained bot/code-r2 source a
 ## Reading order
 
 1. [Overview](D01_overview.md)
-2. [Alphalisk and FAB](D02_alphalisk_and_fab.md)
-3. [N0: original and current diagrams](N0_original_and_current_diagrams.md)
+2. [N02: all current diagrams](N02_all_current_diagrams.md)
+3. [Alphalisk and FAB](D02_alphalisk_and_fab.md)
 4. [How our code reaches the game](D03_how_our_code_reaches_the_game.md)
 5. [Perception, reactive utility and the meta](D04_perception_reactive_utility_and_meta.md)
 6. [Aim controller: versions and results](D05_aim_controller.md)

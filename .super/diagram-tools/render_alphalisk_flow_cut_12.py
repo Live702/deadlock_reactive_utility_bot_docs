@@ -49,7 +49,7 @@ def wire(src,dst,d,kind='main',both=False,label=None,lx=0,ly=0,arrow=True):
  a(f'<path data-from="{src}" data-to="{dst}" d="{d}" class="e {kind}"'+(' marker-start="url(#fb-start)"' if both else '')+(' style="marker-end:none"' if not arrow else '')+'/>')
  if label:a(f'<text x="{lx}" y="{ly}" class="el">{escape(label)}</text>')
 # User and interlace remain the entry to the process.
-box('dialogue',60,200,340,120,'Dialogue',['Explore goals and observations.'],'attending developer\nCodex Phone App (voice)\n& Claude Code terminal','R01 · C1',accent='blue')
+box('dialogue',60,200,340,140,'Dialogue',['Explore goals and observations.'],'attending developer\nCodex Phone App (voice)\n& Claude Code terminal','R01 · C1',accent='blue')
 box('front',470,360,450,120,'Front man & ARCH',['Follow the dialogue; coordinate the fleet.'],'front man ↔ ARCH · interlace','R02 · C2',accent='blue')
 box('supplied',60,600,340,110,'Supply reference material',['Add materials from this or other projects.'],'attending developer · file input','R03 · C1',accent='blue')
 # Process group and local subcolumns.
@@ -70,7 +70,7 @@ box('vision',998,1150,374,160,'Product vision and requirements',['Conception, po
 a('<text x="1000" y="2718" class="body">Shared project knowledge.</text>')
 # Tasking starts after ideation, and CI approval gates implementation.
 a('<rect id="tasking" x="44" y="2070" width="892" height="670" rx="18" fill="none" stroke="var(--accent-gold)" stroke-dasharray="7 6"/><text x="470" y="2100" class="lane">TASKING FLOW</text><text x="44" y="2060" class="ref">grp.3</text>')
-box('approval',60,2120,340,120,'Request a CI',['Ask ARCH to write the CI.'],'attending developer\nCodex Phone App (voice)\n& Claude Code terminal','',accent='gold')
+box('approval',60,2120,340,140,'Request a CI',['Ask ARCH to write the CI.'],'attending developer\nCodex Phone App (voice)\n& Claude Code terminal','',accent='gold')
 box('draft_ci',470,2290,450,140,'Draft or revise the CI',['Prepare the draft or requested revision.'],'ARCH · CI drafting','',accent='gold')
 box('ci',998,2290,374,140,'Commander’s intent (CI)',['USER’s target goal & intended outcome.','States where the work must lead.','Written by ARCH; editable by USER.'],'user-thinking · CI','',record=True,accent='gold')
 box('ci_review',60,2540,340,160,'Approve the CI?',['Review, edit & approve.'],'attending developer\nCodex Phone App (voice)\n& Claude Code terminal','',accent='gold')
@@ -134,7 +134,7 @@ box('passed',470,4820,215,160,'Review passed?',['Does the candidate','meet the n
 box('close',470,5120,450,140,'Close the sprint',['ARCH closes proven tickets & the batch.','Carry unresolved needs & findings forward.'],'ARCH','',accent='teal')
 box('sprint_record',998,5120,374,140,'Sprint record',['Scope, candidate, results & review rulings.','Handover & the point from which to resume.'],'tickets/sprints/ · work tracking','',record=True,accent='teal')
 box('ready',470,5560,450,140,'Ready for USER review?',['Judge candidate readiness against the CI.','CI fulfilled → “I THINK I’M DONE.”'],'ARCH','',accent='gold')
-box('present',470,5760,450,110,'Present the candidate',['Show what works, what remains & the evidence.','Other authorized work can continue during review.'],'ARCH → front man → USER','',accent='blue')
+box('present',470,5760,450,130,'Present the candidate',['Show what works, what remains & the evidence.','Other authorized work can continue during review.'],'ARCH → front man → USER','',accent='blue')
 box('user_review',60,6000,340,170,'Test & review',['Inspect or use the candidate.','Judge it against the intended outcome.'],'attending developer\nphone, terminal or direct testing','',accent='blue')
 box('discuss_result',470,6000,450,170,'Discuss the result',['Answer questions & examine observations.','Bring the relevant agents into the dialogue.'],'front man & ARCH, ARCH → fleet','',accent='gold')
 box('accept',60,6250,340,160,'Accept the result?',['USER decides whether it is satisfactory.'],'attending developer','',accent='gold')
@@ -196,6 +196,16 @@ def upper(root):
   if e.tag==NS+'rect' and e.get('y')=='138':continue
   if e.tag==NS+'text' and (e.text or '') in ('grp.1','grp.2'):continue
   tag=e.tag.rsplit('}',1)[-1]
+  # USER's 9 December spacing correction authorizes +20 height/footer offset
+  # for these two upper cards only. Normalize those exact changes for the old
+  # cut comparison; every other attribute and all wording must still match.
+  if tag=='g' and e.get('id') in ('dialogue','approval') and root is new:
+   e=copy.deepcopy(e)
+   parts=e.get('data-bounds').split(',');assert parts[-1]=='140';parts[-1]='120';e.set('data-bounds',','.join(parts))
+   rects=e.findall(NS+'rect');assert rects[0].get('height')=='140' and rects[1].get('height')=='110'
+   rects[0].set('height','120');rects[1].set('height','90')
+   for text in e.findall(NS+'text'):
+    if text.get('class')=='role':text.set('y',str(int(text.get('y'))-20))
   if tag=='g' and e.get('data-bounds') and float(e.get('data-bounds').split(',')[1])>=2800:continue
   if e.get('data-from') in ('coe','change','arch'):continue
   if tag=='text' and float(e.get('y','-1'))>=2791:continue

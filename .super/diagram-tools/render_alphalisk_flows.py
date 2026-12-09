@@ -45,11 +45,11 @@ f.note('Solid paths carry work; blue paths connect knowledge; orange captures ev
 
 # Updated rendering of USER's original bot-development loop, separate from the general framework.
 f=Figure('bot-behavior-refinement-flow.svg','The bot development and testing loop','The developer’s original design, updated for utility diagnostics, replay review and independent evidence checks.',2370,eyebrow='DEADLOCK BOT / DESIGN · TEST · LEARN')
-f.card(465,165,510,140,'Root-cause analysis',['Use observations and evidence to identify','what should change next.'],tech='research · helper · user-thinking',accent='gold')
+f.card(465,165,510,165,'Root-cause analysis',['Use observations and evidence to identify','what should change next.'],tech='research · helper · user-thinking',accent='gold')
 branches=[(55,'Utility scoring',['Weights and thresholds.','Why did this action win?'],'gold'),(395,'Behavior model',['Missing or incorrect rules.','Which actions belong?'],'blue'),(735,'Aim & movement',['Control and pathing gaps.','Was the chosen intent','actually carried out?'],'copper'),(1075,'Game integration',['State, input and logging.','Did inputs reach the game?'],'violet')]
 for x,title,lines,accent in branches:
  f.card(x,415,310,185,title,lines,accent=accent)
- f.edge(f'M720 305V360H{x+155}V409')
+ f.edge(f'M720 330V360H{x+155}V409')
  f.edge(f'M{x+155} 600V660H720V704')
 f.card(380,710,680,160,'Implement the targeted correction',['Scope the change, update the code and check it.','Keep the exact candidate and configuration.'],tech='plan · ticket / sprint · code · session',accent='copper')
 f.card(515,995,410,120,'Deploy and retest',['Start a custom match.'],accent='teal')
