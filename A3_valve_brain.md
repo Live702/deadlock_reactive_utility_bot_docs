@@ -107,6 +107,8 @@ The tables are the detailed run lookup. **Seating** registers a bot with a contr
 | 184 | 21bceb4, bridge on branch n1/native-bridge-3f7f431, AI switches disabled for all 12 seats; native brain update was not demonstrated stopped, and movement still used its forced-go scheduler | 600 s; Valve's aim routine ran 402,889 times with no fault and its yaw points at our target within 0.01 degrees (p90); server ran at half speed (0.50), cause inferred (console logging) | SUPPORTED (team note, not recomputed here) |
 | 185, 186 | 21bceb4 (185) and 661f3ab (186), pure-Valve benchmarks (186 records Valve's own aim output) | 600 s each; Valve's bots settle at the same aim height as the bridge (70.4 against 70.5 units); in motion Valve's median yaw error is 2.2 degrees with 15.9 % of samples settled | SUPPORTED |
 
+The run records carry the commit hashes from before publication, for example `6b57a8a` for run 187 (`56844d3` here); both name the same commit.
+
 The latest completed control run was **183**; **182** had the fuller scoring review. The latest completed run overall was **187**, an observer comparison with Valve controlling the bots.
 
 ## Source lookup
