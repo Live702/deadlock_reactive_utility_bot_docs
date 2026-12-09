@@ -57,7 +57,7 @@ Perception reports what is observed and what execution can currently do. Reactiv
 |---|---|---|
 | Reactive utility, custom execution and contracts | `bot/code-r2`, legacy `FirstBot` paths and `src/Contracts`, `src/Perception`, `src/Utility` | Promising behaviors alongside substantial macro, farming, tuning and execution gaps. |
 | Decision replica/control | Representative control revisions `95fec33` and `e10792d` | Mixed ownership with Valve; exact decision equivalence unfinished. |
-| Direct native adapter | `n1/native-bridge-e10792d`, retained head `661f3ab`; run 184 at `21bceb4` | Original aim binding exercised; movement still used Valve tasks. |
+| Direct native adapter | `n1/native-bridge-3f7f431`, retained head `661f3ab`; run 184 at `21bceb4` | Original aim binding exercised; movement still used Valve tasks. |
 | Aim reconstruction | `n1/aim-reconstruct`, `46cb5dd` | Selected offline comparisons completed; copied aim did not drive a team through a match. |
 | Movement reconstruction | `n1/move-reconstruct`, retained head `03c662d`; run 187 at `56844d3` | Copied axes observed against Valve, with mismatches and other command fields still to resolve. |
 

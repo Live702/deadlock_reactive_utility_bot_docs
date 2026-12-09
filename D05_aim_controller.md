@@ -41,7 +41,7 @@ The first custom controller designed its own aim and sight checks. **Option B** 
 | From-scratch aim and firing | `FirstBot/LeashFiringAuthority.cs`; custom sight work | e98f589 (2026-11-25), 5c772ed (2026-11-26) | Superseded; no current switch recorded |
 | Option B aim | `FirstBot/Decision/Motor/ValveAimMotor.cs`, `FirstBot/LeashingNativeController.BAim.cs`; tests in `tests/BAim.Tests` | first commit b7dccad (2026-11-28); read at 661f3ab | `N5_B_AIM=1`, default off |
 | Valve's native aim, used by CONTROL runs | `FirstBot/LeashingNativeController.NativeAim.cs`, `FirstBot/LeashAiGuard.cs` | 661f3ab | `N5_LEASH_NATIVE_AIM=1` |
-| Direct native aim adapter, run 184 | `native/botcore/src/valve_aim.cpp`, `valve_aim.h`; test `native/botcore/tests/valve_aim_test.cpp` | commit 21bceb4 on branch `n1/native-bridge-e10792d` (head 661f3ab, 2026-11-30) | `N1_NATIVE_AIM=1` calls Valve's original; default off (source: that commit's native README) |
+| Direct native aim adapter, run 184 | `native/botcore/src/valve_aim.cpp`, `valve_aim.h`; test `native/botcore/tests/valve_aim_test.cpp` | commit 21bceb4 on branch `n1/native-bridge-3f7f431` (head 661f3ab, 2026-11-30) | `N1_NATIVE_AIM=1` calls Valve's original; default off (source: that commit's native README) |
 | Native aim reconstruction | `native/botcore/src/aim_reconstruct_stage.cpp` and copied calculation helpers | branch `n1/aim-reconstruct`, retained head `46cb5dd` | `N1_AIM_RECONSTRUCT_COMPARE`, `N1_AIM_RECONSTRUCT_DRIVE` or `N1_AIM_RECONSTRUCT_OBSERVE`; distinct modes, default off |
 
 
@@ -149,7 +149,7 @@ Run 134, the live attending-developer demonstration on the same frozen build as 
 |---|---|---|
 | Three aim helpers against Valve's compiled code | Equal bit for bit over 2,022,420 cases | SUPPORTED (retained offline-comparison report) |
 | Rebuilt aim update | 197,838 of 197,838 completed calls equal | SUPPORTED (same source) |
-| Direct call to Valve's original: run 184, commit 21bceb4, bridge branch `n1/native-bridge-e10792d` | 600 s; Valve's aim routine called 402,889 times with no fault; yaw within 0.01 degrees of our target at the 90th percentile; server at half speed (0.50), cause inferred as console logging; bots stationary, firing disabled | SUPPORTED ([ledger, runs 183–187](A3_valve_brain.md#run-table)) |
+| Direct call to Valve's original: run 184, commit 21bceb4, bridge branch `n1/native-bridge-3f7f431` | 600 s; Valve's aim routine called 402,889 times with no fault; yaw within 0.01 degrees of our target at the 90th percentile; server at half speed (0.50), cause inferred as console logging; bots stationary, firing disabled | SUPPORTED ([ledger, runs 183–187](A3_valve_brain.md#run-table)) |
 | Runs 185 and 186, pure-Valve benchmarks | Valve's bots settle at 70.4 units of aim height against the bridge's 70.5; in motion, Valve's median yaw error is 2.2 degrees with 15.9 percent of samples settled | SUPPORTED ([ledger, runs 183–187](A3_valve_brain.md#run-table)) |
 
 Runs 185 and 186 compare moving, firing Valve bots with the stationary, non-firing bridge bots of run 184. They support agreement on the aim point only, not on tracking.
