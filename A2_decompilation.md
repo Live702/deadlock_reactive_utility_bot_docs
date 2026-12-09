@@ -89,9 +89,9 @@ This package supplies the team's source implementations and behavioral documenta
 |---|---|---|
 | Ghidra pilot | Game build 6868 | Selected function bodies decoded; agreement on instruction bytes did not establish complete behavior. |
 | Manual disassembly readings | Builds 6882 and 6883 | Candidate function logic, layouts and dependencies. |
-| Direct native adapter | `e6db99f`, native-bridge branch | Callable original aim routine and command delivery in the tested setup. |
-| Aim reconstruction | `n1/aim-reconstruct`, `eac6877` | Selected helpers and completed offline update cases. |
-| Movement reconstruction | `6b57a8a`, `n1/move-reconstruct` | Offline calculation checks and live forward/sideways comparison. |
+| Direct native adapter | `21bceb4`, native-bridge branch | Callable original aim routine and command delivery in the tested setup. |
+| Aim reconstruction | `n1/aim-reconstruct`, `46cb5dd` | Selected helpers and completed offline update cases. |
+| Movement reconstruction | `56844d3`, `n1/move-reconstruct` | Offline calculation checks and live forward/sideways comparison. |
 
 ## Comparison table
 

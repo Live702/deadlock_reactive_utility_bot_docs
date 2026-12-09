@@ -68,10 +68,10 @@ We considered a standalone native adapter and extending Deadworks’ native bind
 
 | Integration version | Relevant source revision | What crossed the interface |
 |---|---|---|
-| Managed C# control | `3f7f431`, historical control configuration | Goal orders through Deadworks; Valve carried out movement and aiming. |
-| Native library skeleton | `7472b84` | C# loader, native entry points and bot ownership handoff. |
-| Bound Valve aim | `d78d1bf`, later run revision `e6db99f` | Our target/state into Valve’s original calculation; accepted angles back into the command. |
-| Reconstruction observation | `6b57a8a`, `n1/move-reconstruct` | Our copied calculation compared with Valve’s movement output. |
+| Managed C# control | `e10792d`, historical control configuration | Goal orders through Deadworks; Valve carried out movement and aiming. |
+| Native library skeleton | `795590b` | C# loader, native entry points and bot ownership handoff. |
+| Bound Valve aim | `666784c`, later run revision `21bceb4` | Our target/state into Valve’s original calculation; accepted angles back into the command. |
+| Reconstruction observation | `56844d3`, `n1/move-reconstruct` | Our copied calculation compared with Valve’s movement output. |
 
 ## Input ownership
 

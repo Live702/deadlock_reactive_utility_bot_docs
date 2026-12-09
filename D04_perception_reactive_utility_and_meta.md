@@ -456,7 +456,7 @@ The explanations above are enough to follow the comparisons. This table points t
 | Position and recovery costs | `FirstBot/Decision/Positioning/PositionalScorer.cs`; `PositionNetValue.cs`; host `LeashingNativeController.cs` |
 | Original target desirability | `FirstBot/Decision/Activities/LeashingActivities.cs` |
 | Wave, camp and structure value | `src/Utility/OneValueUnitPolicy.cs` |
-| Earlier roaming comparison | `src/Utility/RoamingPolicy.cs`; history before `1475f80` |
+| Earlier roaming comparison | `src/Utility/RoamingPolicy.cs`; history before `0e736ff` |
 | Fight and Walker-defense value | `src/Utility/OneValueEngagements.cs`; `TargetKillValue.cs` |
 | Danger | `src/Utility/DangerRealThreatPolicy.cs` |
 | Commitment, switching and escape | `src/Utility/OscillationGuard.cs`; `PricedSwitchCost.cs`; `EscapeValueRule.cs` |
@@ -487,32 +487,32 @@ The modular `Bot.Contracts`, `Bot.Perception` and `Bot.Utility` projects declare
 | Implementation | Source revision and files | What it supplies | Associated evidence |
 |---|---|---|---|
 | Legacy observation and admission | `FirstBot/Model/Perception.cs`, `PolicyPerception.cs`, `WorldSnapshot.cs` | Separates raw diagnostics, admitted entities and policy observations. | Early combat and decision-recording investigations. |
-| Shared modular contracts | `76b03da`, `src/Contracts/Types.cs` | Typed observations, assessments, intents and outcomes. | Retained contract and host preparation. |
-| Legacy sensing facade | `664e45f`, then `c0d61dd`; `FirstBot/Perception/Legacy/LegacyPerceptionFacade.cs` | Makes the old sensing and route contributions explicit during migration. | Retained implementation and modular review. |
-| Synchronous fire-ray kernel | `37eb2b4`, `src/Perception/SynchronousFireRay.cs` | Same-tick shot query, cache, budget and unknown result. | Preparation reports offline ray tests; runtime neutrality remained a separate check. |
-| Shared range assessment | `9efb8cf`, `src/Perception/PointRangeAssessment.cs` | One range predicate for planning and aim callers. | Retained range checks and preparation report. |
-| Native-brain observation | `20d4228`, `f63fbbb`; `FirstBot/NativeFieldReader.cs`, `NativeBrainObserver.cs` | Seen-list and enemy-retention state for replica comparisons. | Later shadow/control diagnostics, distinct from player-visible policy perception. |
+| Shared modular contracts | `ffe3c03`, `src/Contracts/Types.cs` | Typed observations, assessments, intents and outcomes. | Retained contract and host preparation. |
+| Legacy sensing facade | `305c7e1`, then `d578f4b`; `FirstBot/Perception/Legacy/LegacyPerceptionFacade.cs` | Makes the old sensing and route contributions explicit during migration. | Retained implementation and modular review. |
+| Synchronous fire-ray kernel | `45f09f4`, `src/Perception/SynchronousFireRay.cs` | Same-tick shot query, cache, budget and unknown result. | Preparation reports offline ray tests; runtime neutrality remained a separate check. |
+| Shared range assessment | `6abeb33`, `src/Perception/PointRangeAssessment.cs` | One range predicate for planning and aim callers. | Retained range checks and preparation report. |
+| Native-brain observation | `af851fb`, `138f75f`; `FirstBot/NativeFieldReader.cs`, `NativeBrainObserver.cs` | Seen-list and enemy-retention state for replica comparisons. | Later shadow/control diagnostics, distinct from player-visible policy perception. |
 
 ## Reactive utility version map
 
 | Generation | Source revision or file | Main change | Result to inspect |
 |---|---|---|---|
 | Weighted utility | `UtilitySelector.cs`, `LeashActivityScoring.cs`, `RoamingPolicy.cs` | Combines position, opportunity and health with danger, travel and switching costs. | Early hybrid play and later missed opportunities. |
-| Shared reward per time | `1475f80`, `159be63`; `OneValueUnitPolicy.cs` | Puts activities on a shared reward/time scale and accounts for allies sharing a wave. | Worked own-wave versus unattended-wave comparison; run 105 generation. |
-| Destination danger | `DangerRealThreatPolicy.cs`, `OscillationGuard.cs`; `a0ab21c` | Evaluates danger at the proposed destination. | Repeated returns to unsafe positions. |
-| Fight-value correction | `22f81d1`, `OneValueEngagements.cs` | Separates losing a fight from dying and discounts uncertain kill opportunities. | Run-120 account and worked fight comparisons. |
-| Switching-cost correction | `1bbf3a7`, `PricedSwitchCost.cs` | Charges time for turning and replanning. | Run-127 account of short detours. |
-| Escape eligibility correction | `abb04cb`, `EscapeValueRule.cs` | Keeps an existing escape action available for normal comparison. | Run-128 account of an option disappearing between decisions. |
+| Shared reward per time | `0e736ff`, `3b9dc35`; `OneValueUnitPolicy.cs` | Puts activities on a shared reward/time scale and accounts for allies sharing a wave. | Worked own-wave versus unattended-wave comparison; run 105 generation. |
+| Destination danger | `DangerRealThreatPolicy.cs`, `OscillationGuard.cs`; `14aa952` | Evaluates danger at the proposed destination. | Repeated returns to unsafe positions. |
+| Fight-value correction | `a9bc563`, `OneValueEngagements.cs` | Separates losing a fight from dying and discounts uncertain kill opportunities. | Run-120 account and worked fight comparisons. |
+| Switching-cost correction | `e7836f7`, `PricedSwitchCost.cs` | Charges time for turning and replanning. | Run-127 account of short detours. |
+| Escape eligibility correction | `5c27f90`, `EscapeValueRule.cs` | Keeps an existing escape action available for normal comparison. | Run-128 account of an option disappearing between decisions. |
 
 ## Run table
 
 | Run | Game build | Code revision | Why review it? |
 |---|---|---|---|
-| **5** | 6868 | `b3db599` | The early hybrid combined our utility and movement with Valve’s aim. The attending developer described it as the first lifelike build. Start here for the early promising behavior. |
-| **36** | 6868 | `615372d` | A useful comparison point: the attending developer later preferred its play to run 48. Our goals were carried out through Valve’s movement. |
+| **5** | 6868 | `5d4ef95` | The early hybrid combined our utility and movement with Valve’s aim. The attending developer described it as the first lifelike build. Start here for the early promising behavior. |
+| **36** | 6868 | `22c890e` | A useful comparison point: the attending developer later preferred its play to run 48. Our goals were carried out through Valve’s movement. |
 | **48** | 6871 | — | The comparison exposed missed wave advances and jumping in place. Review alongside run 36 to examine the regression. |
-| **105** | 6880 | `c65205a` | A live demonstration of the shared-value utility model using Valve execution. Useful for inspecting that scoring generation; the server stopped with an error before game end. |
-| **133** | 6882 | `5512499` | A later complete 6v6 game with our aim and input composition, still using Valve’s path and task machinery. Useful for inspecting the more integrated system. |
+| **105** | 6880 | `37198f6` | A live demonstration of the shared-value utility model using Valve execution. Useful for inspecting that scoring generation; the server stopped with an error before game end. |
+| **133** | 6882 | `3d22d19` | A later complete 6v6 game with our aim and input composition, still using Valve’s path and task machinery. Useful for inspecting the more integrated system. |
 
 | Additional investigation | What was observed | Development implication |
 |---|---|---|

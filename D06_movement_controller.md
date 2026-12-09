@@ -71,12 +71,12 @@ The work therefore shifted toward reusing or faithfully reconstructing Valve’s
 | Implementation | Code revision or files | What our code owns | What remains in existing machinery |
 |---|---|---|---|
 | Custom route follower | `GlobalNav.cs`, `ApprovedGroundMovement.cs`, `FirstBot.cs: ComposeForFrame` | Route selection/shortening, waypoint progress, braking and recovery attempts. | Engine route queries and Deadworks `SetMoveInput` for target-point input. |
-| Delegated movement | `facdeb3` onward; `GoalDelegationAdapter.cs` | Goal selection, order delivery and resend cadence. | Valve builds and follows the path, including task handling and recovery. |
-| Hold-input correction | `c63d30a`, `N5_HOLD_MANTLE_BLOCK` | Blocks the climb input during an intentional hold. | Other movement paths vary with configuration. |
-| Missing-route fallback | `f5defde` | Detects a missing custom path segment and requests a fallback. | Valve executes that fallback. |
-| Later 6v6 integration | `84adc00` through `5512499` | Final command composition and custom recovery/traversal additions. | Valve pathing and schedules still run under disabled AI settings. |
-| Direct native bridge | `e6db99f` | Our native goal/aim integration and command delivery. | Movement still enters `MoveTo` and forced-go tasks. |
-| C++ movement reconstruction | `6b57a8a`, branch `n1/move-reconstruct`, retained head `ab79a34` | Copied movement calculations and observation comparison. | Valve drives the observed bots; the copy’s full command output remains unproven. |
+| Delegated movement | `ed04900` onward; `GoalDelegationAdapter.cs` | Goal selection, order delivery and resend cadence. | Valve builds and follows the path, including task handling and recovery. |
+| Hold-input correction | `f2223ab`, `N5_HOLD_MANTLE_BLOCK` | Blocks the climb input during an intentional hold. | Other movement paths vary with configuration. |
+| Missing-route fallback | `194b8bf` | Detects a missing custom path segment and requests a fallback. | Valve executes that fallback. |
+| Later 6v6 integration | `9ff03c0` through `3d22d19` | Final command composition and custom recovery/traversal additions. | Valve pathing and schedules still run under disabled AI settings. |
+| Direct native bridge | `21bceb4` | Our native goal/aim integration and command delivery. | Movement still enters `MoveTo` and forced-go tasks. |
+| C++ movement reconstruction | `56844d3`, branch `n1/move-reconstruct`, retained head `03c662d` | Copied movement calculations and observation comparison. | Valve drives the observed bots; the copy’s full command output remains unproven. |
 
 ## Run table
 
@@ -177,7 +177,7 @@ For run 134, the register records about 16 minutes while the manifest's game clo
 | Detailed inherited run entries | Run register |
 | Later control and reconstruction runs | [Run ledger](A3_valve_brain.md#run-table) |
 | Movement calls, source paths and AI-switch observations | Movement mechanism record |
-| Hold-only mantle-input block | Commit `c63d30a`, setting `N5_HOLD_MANTLE_BLOCK` in the supplied `bot/code-r2` history |
+| Hold-only mantle-input block | Commit `f2223ab`, setting `N5_HOLD_MANTLE_BLOCK` in the supplied `bot/code-r2` history |
 | Custom follower and input composition | `FirstBot/FirstBot.cs`, `ComposeForFrame`; `FirstBot/GlobalNav.cs`; `FirstBot/ApprovedGroundMovement.cs` |
 | Delegated goal delivery | `FirstBot/Decision/Motor/GoalDelegationAdapter.cs` |
 | Custom recovery and traversal | `FirstBot/LeashingNativeController.OwnUnstick.cs`, `FirstBot/LeashingNativeController.OwnZipline.cs`, `FirstBot/LeashingNativeController.PlinthClimb.cs` |

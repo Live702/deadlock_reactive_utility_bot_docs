@@ -57,10 +57,10 @@ The historical control path hosted some lane and retreat goals. Other activities
 | Implementation | Source revision or files | What it does |
 |---|---|---|
 | Valve native brain | Examined builds 6882/6883 | Condition gathering, enemy choice, schedule ladder, tasks and native execution calls. |
-| Pure C# replica | `src/Utility/ValveReplica/`; representative snapshot `3f7f431` | Models schedules, lane/retreat choices, targeting and selected other rules. |
-| Live observer and shadow host | `NativeBrainObserver.cs`, `NativeFieldReader.cs`; `bf1cc64` first live shadow | Reads the native context and logs predicted decisions alongside it. |
-| Replica control | `ReplicaControl.cs`, `ValveControlPlan.cs`, `GoalDelegationAdapter.cs`; `40a1370`, `3f7f431` | Maps hosted schedules into Move/Hold/Yield and sends native requests. |
-| Unrun candidates | `37f2f35`, `6c35e24`, `e2300ba`, `3bb9578` | Alternate ground projection, zipline condition and resend changes, retained behind disabled settings. |
+| Pure C# replica | `src/Utility/ValveReplica/`; representative snapshot `e10792d` | Models schedules, lane/retreat choices, targeting and selected other rules. |
+| Live observer and shadow host | `NativeBrainObserver.cs`, `NativeFieldReader.cs`; `52ccf1d` first live shadow | Reads the native context and logs predicted decisions alongside it. |
+| Replica control | `ReplicaControl.cs`, `ValveControlPlan.cs`, `GoalDelegationAdapter.cs`; `95fec33`, `e10792d` | Maps hosted schedules into Move/Hold/Yield and sends native requests. |
+| Unrun candidates | `583b4ee`, `5461160`, `1d3ab15`, `4e578bf` | Alternate ground projection, zipline condition and resend changes, retained behind disabled settings. |
 
 ## Run table
 
@@ -70,42 +70,42 @@ The tables are the detailed run lookup. **Seating** registers a bot with a contr
 
 | Run | Commit and change | Outcome | Rule A result | Label |
 |---|---|---|---|---|
-| 154 | 74bda43: rule 12 modifier inputs | game 1,504 s, clean | 7,138 re-selections: VALID 0, IDENTICAL 0, FAIL 0; schedule mismatch 1,325 (18.6 %) | TESTED |
-| 155 | 74bda43, speed request 4x (1.66 achieved) | game 1,327 s | 6,860 rows: VALID 0, all benefit-of-doubt-not-earned | TESTED speed; SUPPORTED score |
-| 156 | 6bb4968: lane paths 1 and 3 marked not-earned | game 1,965 s | 9,100 rows: VALID 0 | TESTED speed; SUPPORTED score |
-| 157 | 189398e: two more inputs read from Valve's data | game 1,385 s | 7,162 rows: VALID 0; mismatch 1,266 (17.7 %) | TESTED |
-| 158 | ad5abff | stopped at 43 s (a row writer threw; fixed in bc9a64d) | none | TESTED |
-| 159 | 189398e | stopped, no game time | none | TESTED |
-| 160 | bc9a64d | refused before launch (live build differed from isolated build; see build facts) | none | TESTED |
-| 161 | bc9a64d: record one more input; first run under the build-mismatch fallback | stopped at game 884 s | 4,831 rows: VALID 0; mismatch 1,234 (25.5 %); 3,872 rows used circular enemy retention | TESTED |
+| 154 | cacb475: rule 12 modifier inputs | game 1,504 s, clean | 7,138 re-selections: VALID 0, IDENTICAL 0, FAIL 0; schedule mismatch 1,325 (18.6 %) | TESTED |
+| 155 | cacb475, speed request 4x (1.66 achieved) | game 1,327 s | 6,860 rows: VALID 0, all benefit-of-doubt-not-earned | TESTED speed; SUPPORTED score |
+| 156 | a269afd: lane paths 1 and 3 marked not-earned | game 1,965 s | 9,100 rows: VALID 0 | TESTED speed; SUPPORTED score |
+| 157 | f8afc5b: two more inputs read from Valve's data | game 1,385 s | 7,162 rows: VALID 0; mismatch 1,266 (17.7 %) | TESTED |
+| 158 | 340b2d9 | stopped at 43 s (a row writer threw; fixed in d4716b1) | none | TESTED |
+| 159 | f8afc5b | stopped, no game time | none | TESTED |
+| 160 | d4716b1 | refused before launch (live build differed from isolated build; see build facts) | none | TESTED |
+| 161 | d4716b1: record one more input; first run under the build-mismatch fallback | stopped at game 884 s | 4,831 rows: VALID 0; mismatch 1,234 (25.5 %); 3,872 rows used circular enemy retention | TESTED |
 
 ### Control experiments
 
 | Run | Commit and change (flag) | Outcome | Notes | Label |
 |---|---|---|---|---|
-| 162 to 167 | 12610ea, fb62e25, 8e030d8, 046933c, 53595ef | 25 to 557 s; plumbing runs | order rows not applied until 168; 167 never started the fixture | TESTED |
-| 168 | 53595ef | 17 s | first applied control: seated receipt, 24 applied order rows | TESTED |
-| 169 | 53595ef | stopped before game clock | network guard fired on an HTTPS endpoint | TESTED |
-| 170 | 53595ef | 567 s | first full-length control; Valve overwrites our Move about 47 ms after each MoveTo | SUPPORTED |
+| 162 to 167 | d9767e5, 6390ec2, f633126, 897aa88, 1ddd387 | 25 to 557 s; plumbing runs | order rows not applied until 168; 167 never started the fixture | TESTED |
+| 168 | 1ddd387 | 17 s | first applied control: seated receipt, 24 applied order rows | TESTED |
+| 169 | 1ddd387 | stopped before game clock | network guard fired on an HTTPS endpoint | TESTED |
+| 170 | 1ddd387 | 567 s | first full-length control; Valve overwrites our Move about 47 ms after each MoveTo | SUPPORTED |
 | 171 | none | no files | number unused or unlogged | none |
-| 172 | df10e53 (`GOAL_NAV_SNAP`) | 575 s | steer 37 / 25 / 37 %; confounded by a seating change | SUPPORTED |
-| 173 | 533ec7b (snap geometry) | 596 s | arrive-stop and resume tug-of-war, 1,658 resumes | SUPPORTED |
-| 174 | d691c1e (`ARRIVE_RELEASE`) | 570 s | hold gone; steer 37 / 30 / 34 % | SUPPORTED |
-| 175 | 2bd3d3d (`ARRIVAL_COMPLETES`) | 590 s | stuck Yield: 20 of 20 multi-task Yields last of their life | SUPPORTED |
-| 176 | 70b0c94 (`WORKING_LANE`) | 563 s | lane input equals Valve's on 2,276 of 2,276 rows | SUPPORTED |
-| 177 | b4e6ca2 (`YIELD_ENDS`) | 556 s | stuck Yield fixed; new zipline retreat loop (2,816 applied Retreat Moves); steer 62 / 9 / 29 % | TESTED |
+| 172 | a25a341 (`GOAL_NAV_SNAP`) | 575 s | steer 37 / 25 / 37 %; confounded by a seating change | SUPPORTED |
+| 173 | 55f7874 (snap geometry) | 596 s | arrive-stop and resume tug-of-war, 1,658 resumes | SUPPORTED |
+| 174 | 4445d91 (`ARRIVE_RELEASE`) | 570 s | hold gone; steer 37 / 30 / 34 % | SUPPORTED |
+| 175 | 9bae73a (`ARRIVAL_COMPLETES`) | 590 s | stuck Yield: 20 of 20 multi-task Yields last of their life | SUPPORTED |
+| 176 | d21d5b8 (`WORKING_LANE`) | 563 s | lane input equals Valve's on 2,276 of 2,276 rows | SUPPORTED |
+| 177 | 28d042c (`YIELD_ENDS`) | 556 s | stuck Yield fixed; new zipline retreat loop (2,816 applied Retreat Moves); steer 62 / 9 / 29 % | TESTED |
 | 178 | none | no files | | none |
-| 179 | 77b287d (`NATIVE_FRONT_DROP` diagnostics) | 85 s, stopped by its own rule, not a result | drop failures 96.7 % in the first live minute, 0.9 % after 61 s (26 s of data) | TESTED |
-| 180 | 40a1370 (`ASSUMED20_ZIPLINE`) | 255 s, stopped by a mis-specified stop rule, not a result | zipline-interrupt retreat rows 186 (177, same window) to 0 | TESTED |
-| 181 | 40a1370 | 1.3 s, network guard (from our own server process) | cause unknown | TESTED |
+| 179 | ecb810d (`NATIVE_FRONT_DROP` diagnostics) | 85 s, stopped by its own rule, not a result | drop failures 96.7 % in the first live minute, 0.9 % after 61 s (26 s of data) | TESTED |
+| 180 | 95fec33 (`ASSUMED20_ZIPLINE`) | 255 s, stopped by a mis-specified stop rule, not a result | zipline-interrupt retreat rows 186 (177, same window) to 0 | TESTED |
+| 181 | 95fec33 | 1.3 s, network guard (from our own server process) | cause unknown | TESTED |
 
 ### Native adapter and reconstruction
 
 | Run | Commit and change | Outcome | Label |
 |---|---|---|---|
-| 183 (last completed control run) | 3f7f431: native front drop with up trace (`FRONT_DROP_UP_TRACE`) | 622.6 s, clean exit (runtimeExit 0 and gateExit 0). Front drop failed 6,408 of 35,454 (18.1 %) from 61 s (bar at most 10, FAIL) and 3,826 of 3,922 (97.6 %) in the first 60 s, recomputed by n2 (TESTED); stuck-null snaps 14 (FAIL); one actor held 261 s in a PushLane Move / failed-task loop; deaths 11 vs 35. No team score; demo not play-verified. | TESTED (n2, n9, n7 scorers) |
-| 184 | e6db99f, bridge on branch n1/native-bridge-3f7f431, AI switches disabled for all 12 seats; native brain update was not demonstrated stopped, and movement still used its forced-go scheduler | 600 s; Valve's aim routine ran 402,889 times with no fault and its yaw points at our target within 0.01 degrees (p90); server ran at half speed (0.50), cause inferred (console logging) | SUPPORTED (team note, not recomputed here) |
-| 185, 186 | e6db99f (185) and bb8d7f0 (186), pure-Valve benchmarks (186 records Valve's own aim output) | 600 s each; Valve's bots settle at the same aim height as the bridge (70.4 against 70.5 units); in motion Valve's median yaw error is 2.2 degrees with 15.9 % of samples settled | SUPPORTED |
+| 183 (last completed control run) | e10792d: native front drop with up trace (`FRONT_DROP_UP_TRACE`) | 622.6 s, clean exit (runtimeExit 0 and gateExit 0). Front drop failed 6,408 of 35,454 (18.1 %) from 61 s (bar at most 10, FAIL) and 3,826 of 3,922 (97.6 %) in the first 60 s, recomputed by n2 (TESTED); stuck-null snaps 14 (FAIL); one actor held 261 s in a PushLane Move / failed-task loop; deaths 11 vs 35. No team score; demo not play-verified. | TESTED (n2, n9, n7 scorers) |
+| 184 | 21bceb4, bridge on branch n1/native-bridge-e10792d, AI switches disabled for all 12 seats; native brain update was not demonstrated stopped, and movement still used its forced-go scheduler | 600 s; Valve's aim routine ran 402,889 times with no fault and its yaw points at our target within 0.01 degrees (p90); server ran at half speed (0.50), cause inferred (console logging) | SUPPORTED (team note, not recomputed here) |
+| 185, 186 | 21bceb4 (185) and 661f3ab (186), pure-Valve benchmarks (186 records Valve's own aim output) | 600 s each; Valve's bots settle at the same aim height as the bridge (70.4 against 70.5 units); in motion Valve's median yaw error is 2.2 degrees with 15.9 % of samples settled | SUPPORTED |
 
 The latest completed control run was **183**; **182** had the fuller scoring review. The latest completed run overall was **187**, an observer comparison with Valve controlling the bots.
 
