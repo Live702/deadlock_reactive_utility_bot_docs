@@ -126,7 +126,7 @@ All five runs used Option B with our code moving, aiming and firing. The recorde
 | Run | Start (2026-11-28) | Commit | Winner and length | AI guard readbacks off |
 |---|---|---|---|---|
 | 109 | 05:16 | 9ff03c0 | Sapphire, 1,109 s | 224 of 224 |
-| 125 | 09:54 | 6d0eee5 | Sapphire, 1,340 s | 276 of 276 |
+| 125 | 09:54 | 6d0eee5 (not in the published history) | Sapphire, 1,340 s | 276 of 276 |
 | 127 | 10:34 | dd5316a | Amber, 1,286 s | not recorded |
 | 130 | 11:11 | 5c27f90 | Amber, 1,176 s | 238 of 238 |
 | 133 | 12:31 | 3d22d19 | Amber, 1,518 s (frozen demo build) | not recorded |

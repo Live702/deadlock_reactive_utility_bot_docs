@@ -186,7 +186,7 @@ Run labels and source settings should be checked before reproducing a test. Seve
 
 ## Code lookup
 
-The custom code remains in the sibling `bot/code-r2` repository. The paths below are relative to that repository. Offline checks run the relevant code without launching a game.
+The custom code remains in the `bot/code-r2` folder of the `Live702/deadlock_reactive_utility_bot` repository, which is separate from these documents. The paths below are relative to that folder. Offline checks run the relevant code without launching a game.
 
 | Start here | What to inspect |
 |---|---|
