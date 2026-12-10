@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.03-21.47
+**Updated:** 2026.12.09-16.23.18
 **Purpose:** Explain appendix: decompilation within the eight-page module edition.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -59,7 +59,7 @@ A **build** identifies a particular compiled game version. Addresses and field l
 | Buying and abilities | Parts of the general selection and command routes | Several availability tests, settings and consumers were unresolved. |
 | Difficulty settings | Fields affecting reaction, sensing and aim | Finding a field does not identify the effective live profile for every bot. |
 
-The [diagram atlas](D03_how_our_code_reaches_the_game.md#process-and-interfaces) shows how code reading, offline comparison and in-game observation support different conclusions. The [worked utility equations](D04_perception_reactive_utility_and_meta.md#how-the-utility-equations-work) describe our own implemented decision model separately from these candidate readings of Valve's model.
+The [reconstruction evidence diagram](#fig-11) shows how code reading, offline comparison and in-game observation support different conclusions. The [worked utility equations](D04_perception_reactive_utility_and_meta.md#how-the-utility-equations-work) describe our own implemented decision model separately from these candidate readings of Valve's model.
 
 <span id="fig-11"></span>
 

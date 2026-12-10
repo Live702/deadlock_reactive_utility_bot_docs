@@ -62,7 +62,7 @@ The Alphalisk surface pass also creates centered 30 px column titles and separat
 
 USER approved the refined diagram set on 9 December 2026. All eleven current SVGs and the fig.6 outline are in their original chapter locations. After the final review fixes, USER approved removing N0. Its saved source is in `.super/pre2026.12.09-14.57.14-n0-final-approval`. The eleven SVGs and fig.6 outline are verified in their original chapter locations; current portal navigation skips N0.
 
-N02 (`N02_all_current_diagrams.md`), immediately after Overview, collects only the current twelve figures for palette review. It shares chapter SVG assets. USER’s subsequent palette review adds the immediately preceding versions beside the six minimal revisions. Per USER’s instruction, make a local Git commit after each completed set of documentation changes.
+N02 was a temporary palette-review gallery, using the same SVG assets as the chapters. USER has now retired it for final review in the chapter locations. Per USER’s instruction, make a local Git commit after each completed set of documentation changes.
 
 ### Minimal semantic palette pass
 
@@ -74,8 +74,8 @@ Before-pass copies are `diagrams-original/*-before-palette-review.svg`. They and
 
 `python3 .super/diagram-tools/add_diagram_item_references.py` adds a removable `diagram-item-references` layer to all current SVG figures and their N02 comparison variants, leaving existing content untouched. Alphalisk retains its existing labels. The surface-pass command calls this automatically after making the optional workspace candidate. Keep per-item placement exceptions in `POSITIONS`, so arrows and group titles never cross a new label. Containers use `grp.` labels; standalone record items have addresses without being turned into cards. Explanatory group text, including the Run 184 boundary note, belongs to its group and has no separate item reference.
 
-The viewer adds CSS-generated gutter references to the fig.6 plain-text outline in both D04 and N02. Copy still returns the original tree, without the gutter labels. SVG chapter images and N02 use the same updated assets.
+The viewer adds CSS-generated gutter references to the fig.6 plain-text outline in D04. Copy still returns the original tree, without the gutter labels. The retired N02 copy used the same outline and SVG assets.
 
 All `GROUPS` markers use one placement: x at the group's left edge, baseline 10 px above its top edge. This matches Alphalisk. CLOSED SOURCE remains inside the native-host group. The managed-assemblies frame starts at y=390 and its first card at y=455 to reserve a clear marker/header gutter below the managed-heap description; connector paths stay fixed. Workspace labels live on the outer canvas with a coordinate transform so the nested viewport does not clip the top label. `POSITIONS` keeps voice-note and policy-perception item references clear of existing captions. USER requested a final check before the next push; these corrections are committed locally.
 
-The current N02 cut contains exactly the twelve current figures, once each, matching the chapter locations. Fig.2 is titled **Alphalisk workflow** in its SVG, chapter caption, Contents, naming metadata and generator. Keep these revisions local until USER’s final check authorizes pushing.
+All twelve current figures are now reviewed in their chapter locations. Fig.1 is **Instance map** and fig.2 is **Alphalisk workflow** in their SVGs, captions, Contents, naming metadata and generators. The final N02 source is preserved at `.super/pre2026.12.09-16.23.18-final-chapter-review/N02_all_current_diagrams.md`; its portal route, Contents entry and navigation entry are removed. Keep these revisions local until USER’s final check authorizes pushing.

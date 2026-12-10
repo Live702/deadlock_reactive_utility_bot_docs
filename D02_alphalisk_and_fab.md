@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-17.15
-**Updated:** 2026.12.04-15.43
+**Updated:** 2026.12.09-16.23.18
 **Purpose:** Explain Alphalisk and FAB, the project record types, and ten engineering records to begin with.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -37,7 +37,7 @@ An **instance** is an agent conversation with a durable identity that can be res
 
 **fig.1 — Instance map**
 
-[![Instance map team map: USER, conversation front N3, coordinator N1, reviewer N2, measurement agent N9 and implementation and research instances N4 to N8](diagrams/historical-workspace-team-map.svg)](diagrams/historical-workspace-team-map.svg)
+[![Instance map: USER, conversation front N3, coordinator N1, reviewer N2, measurement agent N9 and implementation and research instances N4 to N8](diagrams/historical-workspace-team-map.svg)](diagrams/historical-workspace-team-map.svg)
 
 This map records the team arrangement on **27 November 2026**. N3 handled conversation with the attending developer; N1 coordinated the work; N2 reviewed candidates and evidence; N9 measured the results. N4–N8 implemented and researched the bot. The dashed links identify earlier agents retained for advice. It explains the project’s working arrangement at that stage; instance availability is checked separately when resuming work.
 
@@ -79,7 +79,7 @@ These labels identify the project records that carry the work between people, in
 
 **fig.2 — Alphalisk workflow**
 
-[![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-flow-cut-12.svg)](diagrams/alphalisk-flow-cut-12.svg)
+[![Alphalisk workflow: dialogue, shared knowledge, tasking, ARCH planning, chugs and developer review](diagrams/alphalisk-flow-cut-12.svg)](diagrams/alphalisk-flow-cut-12.svg)
 
 ### Applying the flow to the bot
 

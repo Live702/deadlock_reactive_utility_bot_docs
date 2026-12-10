@@ -1,7 +1,7 @@
 **Interface:** 2026.11.23-02.04_spec_alphalisk-headerv1.md (Last known at file-time, leaf dominant, root truth)
 **Author:** /mnt/c/Users/{username}/source/repos/2026.12.01-18.07_deadlock_bot/bot docs-r4-2026-12-03-17-15
 **Created:** 2026.12.03-18.00
-**Updated:** 2026.12.03-19.45
+**Updated:** 2026.12.09-16.23.18
 **Purpose:** Index the overview, chapters, appendices and supplemental references.
 **Audience:** The attending developer.
 **PII Exposure:** 0
@@ -19,12 +19,11 @@ RM.prov.grounding: Existing project documentation, retained bot/code-r2 source a
 ## Reading order
 
 1. [Overview](D01_overview.md)
-2. [N02: all current diagrams](N02_all_current_diagrams.md)
-3. [Alphalisk and FAB](D02_alphalisk_and_fab.md)
-4. [How our code reaches the game](D03_how_our_code_reaches_the_game.md)
-5. [Perception, reactive utility and the meta](D04_perception_reactive_utility_and_meta.md)
-6. [Aim controller: versions and results](D05_aim_controller.md)
-7. [Movement controller: versions and results](D06_movement_controller.md)
+2. [Alphalisk and FAB](D02_alphalisk_and_fab.md)
+3. [How our code reaches the game](D03_how_our_code_reaches_the_game.md)
+4. [Perception, reactive utility and the meta](D04_perception_reactive_utility_and_meta.md)
+5. [Aim controller: versions and results](D05_aim_controller.md)
+6. [Movement controller: versions and results](D06_movement_controller.md)
 
 **Appendices**
 
