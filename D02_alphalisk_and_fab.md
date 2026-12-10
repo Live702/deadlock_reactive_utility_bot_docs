@@ -35,9 +35,9 @@ An **instance** is an agent conversation with a durable identity that can be res
 
 <span id="fig-1"></span>
 
-**fig.1 — The Deadlock bot workspace**
+**fig.1 — Instance map**
 
-[![The Deadlock bot workspace team map: USER, conversation front N3, coordinator N1, reviewer N2, measurement agent N9 and implementation and research instances N4 to N8](diagrams/historical-workspace-team-map.svg)](diagrams/historical-workspace-team-map.svg)
+[![Instance map team map: USER, conversation front N3, coordinator N1, reviewer N2, measurement agent N9 and implementation and research instances N4 to N8](diagrams/historical-workspace-team-map.svg)](diagrams/historical-workspace-team-map.svg)
 
 This map records the team arrangement on **27 November 2026**. N3 handled conversation with the attending developer; N1 coordinated the work; N2 reviewed candidates and evidence; N9 measured the results. N4–N8 implemented and researched the bot. The dashed links identify earlier agents retained for advice. It explains the project’s working arrangement at that stage; instance availability is checked separately when resuming work.
 

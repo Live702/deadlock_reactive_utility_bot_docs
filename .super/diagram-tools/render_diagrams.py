@@ -192,7 +192,7 @@ for el in team.iter():
  if tag=='a':el.tag='{'+NS+'}g';el.attrib.pop('href',None)
  # Replace links to a roster outside the standalone image with ordinary node groups.
 team.set('x','40');team.set('y','160');team.set('width','1360');team.set('height','845')
-f=Figure('historical-workspace-team-map.svg','Who does what, and how the work connects','Historical workspace arrangement · 27 November 2026 · 9 roles and 3 retained advisers.',1090,eyebrow='WORKSPACE / TEAM MAP')
+f=Figure('historical-workspace-team-map.svg','Instance map','Historical workspace arrangement · 27 November 2026 · 9 roles and 3 retained advisers.',1090,eyebrow='WORKSPACE / TEAM MAP')
 f.nodes.append(ET.tostring(team,encoding='unicode'))
 f.note('Solid routes carry coordination and assignments. Dashed routes identify retained predecessor advice. This is a historical team snapshot.');f.save()
 # Give each original node badge its role color without recoloring the main card surfaces.

@@ -17,9 +17,9 @@ RM.prov.grounding: Current figures in the documentation chapters and appendices
 # N02 — All current diagrams
 
 
-## fig.1 — The Deadlock bot workspace
+## fig.1 — Instance map
 
-[![fig.1 — The Deadlock bot workspace](diagrams/historical-workspace-team-map.svg)](diagrams/historical-workspace-team-map.svg)
+[![fig.1 — Instance map](diagrams/historical-workspace-team-map.svg)](diagrams/historical-workspace-team-map.svg)
 
 
 ## fig.2 — Alphalisk workflow
