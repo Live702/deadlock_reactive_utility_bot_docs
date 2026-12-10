@@ -20,6 +20,14 @@ function tag(el,t,ln){if(!el)return;
   mark(el,ln);brs(el,ln);}
 let ln=1;for(const t of toks){if(t.type!=='space'){const d=document.createElement('div');
   d.innerHTML=marked.parser(Object.assign([t],{links:toks.links}));m.appendChild(d);tag(d.firstElementChild,t,ln);}ln+=nl(t.raw);}
+// The fig.6 text diagram keeps its copyable tree, with review references in a gutter.
+m.querySelectorAll('pre code').forEach(code=>{
+  if(!code.textContent.startsWith('Which phase am I in?'))return;
+  code.parentElement.classList.add('diagram-outline');let row=0;
+  [...code.children].forEach(line=>{
+    if(line.textContent.trim())line.dataset.itemRef=`fig.${++row}.1`;
+  });
+});
 // One-click copy on every fenced code block (prompts, commands).
 m.querySelectorAll('pre').forEach(pre=>{const code=pre.querySelector('code')||pre;
   const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';

@@ -26,6 +26,10 @@ pre.has-copy{position:relative;padding-right:76px}
 pre .copy{position:absolute;top:6px;right:6px;font:12px system-ui,sans-serif;padding:3px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg);cursor:pointer;user-select:none}
 pre .copy:hover{border-color:var(--link);color:var(--link)}
 pre.has-copy code{white-space:pre-wrap;overflow-wrap:anywhere}
+/* Floating item references are generated content, so copying keeps the tree intact. */
+pre.diagram-outline{padding-left:108px}
+pre.diagram-outline code>span{position:relative}
+pre.diagram-outline code>span[data-item-ref]::before{content:attr(data-item-ref);position:absolute;left:-94px;top:-.2em;font:11px/1.4 Consolas,monospace;color:var(--mute);white-space:nowrap}
 
 .pn .ct{flex:1;text-align:center;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 

@@ -267,6 +267,8 @@ def shade_all():
     assert fitted==5
     (SVG/'historical-workspace-team-map-label-fit-review.svg').write_text(
         ET.tostring(workspace,encoding='unicode')+'\n')
+    from add_diagram_item_references import apply_all
+    apply_all()
     return results
 
 if __name__=='__main__':

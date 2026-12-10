@@ -69,3 +69,9 @@ N02 (`N02_all_current_diagrams.md`), immediately after Overview, collects only t
 The surface pass now also applies `CARD_PALETTES` to the six figures selected during N02 review: workspace, bot development loop, perception/diagnostics, reactive utility cycle, reconstruction evidence, and Valve brain tasks. It changes surface fills, family borders, existing badges and accent stripes only. The other reviewed figures retain their previous treatment. The evidence cylinder keeps its shape and receives the evidence-family tint. Repeating the pass is stable.
 
 Before-pass copies are `diagrams-original/*-before-palette-review.svg`. N02 shows those followed by the corresponding current SVGs. Its additional workspace label-fit candidate is generated from the colored current SVG and reduces only the five implementation/research role headings from 16 px to 14 px. It remains a separate review option; the chapter uses the color-only version.
+
+### Floating item references
+
+`python3 .super/diagram-tools/add_diagram_item_references.py` adds a removable `diagram-item-references` layer to all current SVG figures and their N02 comparison variants, leaving existing content untouched. Alphalisk retains its existing labels. The surface-pass command calls this automatically after making the optional workspace candidate. Keep per-item placement exceptions in `POSITIONS`, so arrows and group titles never cross a new label. Containers use `grp.` labels; records and annotations have item addresses without being turned into cards.
+
+The viewer adds CSS-generated gutter references to the fig.6 plain-text outline in both D04 and N02. Copy still returns the original tree, without the gutter labels. SVG chapter images and N02 use the same updated assets.
