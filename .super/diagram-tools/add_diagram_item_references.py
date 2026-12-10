@@ -74,11 +74,10 @@ GROUPS={
  'intended-modular-architecture.svg':[(920,700)],
 }
 
-# Existing annotations and non-rectangular records also need an address.
+# Standalone items and non-rectangular records need addresses; group copy does not.
 ANNOTATIONS={
  'historical-workspace-team-map.svg':[(814,690,'5.4')],
  'bot-behavior-refinement-flow.svg':[(750,1770,'7.3')],
- 'native-bridge-and-reconstruction.svg':[(109,1070,'4.1')],
 }
 
 POSITIONS={
