@@ -82,15 +82,28 @@ ANNOTATIONS={
 
 POSITIONS={
  ('historical-run183-containment-interfaces.svg','4.1'):(170,1675),
+ ('bot-behavior-refinement-flow.svg','6.2'):(560,1525),
+ ('perception-inputs.svg','2.1'):(760,320),
  ('perception-inputs.svg','2.2'):(1300,375),
 }
 
-def label(parent,x,y,text):
+GROUP_POSITIONS={
+ 'historical-run183-containment-interfaces.svg':[
+  (2116,189),(1026,304),(2066,304),(2041,384),
+  (1001,758),(1001,1264),(2041,1264),
+ ],
+ 'perception-inputs.svg':[(1386,320)],
+ 'native-bridge-and-reconstruction.svg':[(686,201),(1376,201)],
+ 'historical-movement-paths.svg':[(686,204),(1376,204)],
+ 'intended-modular-architecture.svg':[(1396,734)],
+}
+
+def label(parent,x,y,text,anchor='start'):
     e=E.SubElement(parent,TAG+'text',{
       'x':str(x),'y':str(y),'fill':'var(--text-secondary)',
       'font-size':'14','font-weight':'400',
       'font-family':'"IBM Plex Mono",Consolas,monospace',
-      'text-anchor':'start','class':'item-ref'})
+      'text-anchor':anchor,'class':'item-ref'})
     e.text=text
 
 def apply_one(path,canonical):
@@ -102,9 +115,22 @@ def apply_one(path,canonical):
     if canonical=='historical-workspace-team-map.svg':
         target=root.find(TAG+'svg')
         assert target is not None
-    refs=E.SubElement(target,TAG+'g',{
+    refs=E.SubElement(root,TAG+'g',{
       'id':'diagram-item-references','pointer-events':'none',
       'aria-label':'Item and group references'})
+    if target is not root:
+        # Put labels in the outer canvas so the top USER reference is not clipped
+        # by the map's nested SVG viewport. Preserve its exact coordinate mapping.
+        vx,vy,vw,vh=map(float,target.get('viewBox').split())
+        w,h=float(target.get('width')),float(target.get('height'))
+        scale=min(w/vw,h/vh)
+        tx=float(target.get('x','0'))+(w-vw*scale)/2-vx*scale
+        ty=float(target.get('y','0'))+(h-vh*scale)/2-vy*scale
+        refs.set('transform',f'translate({tx} {ty}) scale({scale})')
+    if canonical=='historical-run183-containment-interfaces.svg':
+        for text in root.iter(TAG+'text'):
+            if text.text=='CLOSED SOURCE':
+                text.set('x','900');text.set('y','758')
     rects=[el for el in target.iter(TAG+'rect')
            if el.get('data-shading-layer') is None]
     for x,y,address in ITEMS[canonical]:
@@ -112,9 +138,8 @@ def apply_one(path,canonical):
                    and float(r.get('width','0'))>100 for r in rects),(path,x,y)
         lx,ly=POSITIONS.get((canonical,address),(x,y-10))
         label(refs,lx,ly,'fig.'+address)
-    for index,(x,y) in enumerate(GROUPS.get(canonical,[]),1):
-        gx,gy=(x,y-10) if canonical=='perception-inputs.svg' else (x+14,y+15)
-        label(refs,gx,gy,'grp.'+str(index))
+    for index,(gx,gy) in enumerate(GROUP_POSITIONS.get(canonical,[]),1):
+        label(refs,gx,gy,'grp.'+str(index),'end')
     for x,y,address in ANNOTATIONS.get(canonical,[]):
         label(refs,x,y,'fig.'+address)
     path.write_text(E.tostring(root,encoding='unicode')+'\n')
