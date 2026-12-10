@@ -164,10 +164,10 @@ f.group(60,270,980,1665,'NATIVE CODE & NATIVE HEAPS',[
 f.group(1120,270,960,1665,'.NET 10 / CORECLR / MANAGED HEAP',[
     'Deadworks starts CoreCLR (native); CoreCLR owns the GC heap.'],surface='background-tertiary',border='accent-muted-violet',tint=('accent-violet',.14))
 f.group(85,770,930,340,'DEADWORKS NATIVE HOST',surface='background-tertiary',border='border-emphasis',tint=('accent-copper',.10))
-f.text(900,758,'CLOSED SOURCE','group-title',extra='text-anchor="end"')
+f.text(990,804,'CLOSED SOURCE','group-title',extra='text-anchor="end"')
 f.group(85,1230,930,670,'',surface='background-secondary',border='border-blue',tint=('accent-blue',.12))
 f.text(600,1264,'SERVER.DLL / VALVE','group-title')
-f.group(1145,350,910,840,'DEADWORKS MANAGED ASSEMBLIES',surface='background-secondary',border='border-emphasis',tint=('accent-copper',.16))
+f.group(1145,390,910,800,'DEADWORKS MANAGED ASSEMBLIES',surface='background-secondary',border='border-emphasis',tint=('accent-copper',.16))
 f.group(1145,1230,910,670,'OUR ASSEMBLIES / SAME MANAGED HEAP',[
     'One additional thread: our evidence writer.'],surface='background-secondary',border='accent-gold',tint=('accent-gold',.14))
 f.card(110,405,880,145,'Source 2 engine DLLs',[
@@ -190,7 +190,7 @@ f.card(110,1685,880,165,'Valve execution code',[
     'Locomotion input · aim/fire',
     'Ability & shop routines'],accent='copper')
 f.text(110,1880,'Valve allocates and frees its objects; their native layouts are private.','body')
-f.card(1370,415,670,170,'DeadworksManaged.dll / EntryPoint',[
+f.card(1370,455,670,170,'DeadworksManaged.dll / EntryPoint',[
     '33 static entry methods & the plugin loader.',
     'EntryPoint.Initialize(nint callbacksPtr)',
     'receives the NativeCallbacks table.'],accent='teal',surface='background-hover',border='border-emphasis')

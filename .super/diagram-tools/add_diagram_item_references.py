@@ -28,7 +28,7 @@ ITEMS={
   (450,1535,'6.2'),(90,1800,'7.1'),(380,2080,'8.2'),
  ],
  'historical-run183-containment-interfaces.svg':[
-  (110,405,'1.1'),(1370,415,'1.2'),
+  (110,405,'1.1'),(1370,455,'1.2'),
   (110,830,'2.1'),(1370,855,'2.2'),
   (245,1315,'3.1.1'),(650,1315,'3.1.2'),(1370,1340,'3.2'),
   (110,1685,'4.1'),(1370,1755,'4.2'),
@@ -65,7 +65,7 @@ ITEMS={
 # Frames are already drawn. References sit in their existing heading margin.
 GROUPS={
  'historical-run183-containment-interfaces.svg':[
-  (30,155),(60,270),(1120,270),(1145,350),
+  (30,155),(60,270),(1120,270),(1145,390),
   (85,770),(85,1230),(1145,1230),
  ],
  'perception-inputs.svg':[(960,330)],
@@ -85,17 +85,6 @@ POSITIONS={
  ('bot-behavior-refinement-flow.svg','6.2'):(560,1525),
  ('perception-inputs.svg','2.1'):(760,320),
  ('perception-inputs.svg','2.2'):(1300,375),
-}
-
-GROUP_POSITIONS={
- 'historical-run183-containment-interfaces.svg':[
-  (2116,189),(1026,304),(2066,304),(2041,384),
-  (1001,758),(1001,1264),(2041,1264),
- ],
- 'perception-inputs.svg':[(1386,320)],
- 'native-bridge-and-reconstruction.svg':[(686,201),(1376,201)],
- 'historical-movement-paths.svg':[(686,204),(1376,204)],
- 'intended-modular-architecture.svg':[(1396,734)],
 }
 
 def label(parent,x,y,text,anchor='start'):
@@ -128,9 +117,23 @@ def apply_one(path,canonical):
         ty=float(target.get('y','0'))+(h-vh*scale)/2-vy*scale
         refs.set('transform',f'translate({tx} {ty}) scale({scale})')
     if canonical=='historical-run183-containment-interfaces.svg':
+        # Reserve a real reference gutter between the managed-heap description
+        # and its nested group. Its first card moves with that header band.
+        for rect in root.iter(TAG+'rect'):
+            if (rect.get('x'),rect.get('y'),rect.get('width'),rect.get('height'))==('1145','350','910','840'):
+                rect.set('y','390');rect.set('height','800')
+            elif (rect.get('x'),rect.get('y'),rect.get('width'),rect.get('height'))==('1146','351','908','838'):
+                rect.set('y','391');rect.set('height','798')
+        for card in root.iter(TAG+'g'):
+            if card.get('data-bounds')=='1370,415,670,170':
+                card.set('data-bounds','1370,455,670,170')
+                for el in card.iter():
+                    if 'y' in el.attrib:el.set('y',str(float(el.get('y'))+40).removesuffix('.0'))
         for text in root.iter(TAG+'text'):
             if text.text=='CLOSED SOURCE':
-                text.set('x','900');text.set('y','758')
+                text.set('x','990');text.set('y','804')
+            if text.text=='DEADWORKS MANAGED ASSEMBLIES' and text.get('y')=='384':
+                text.set('y','424')
     rects=[el for el in target.iter(TAG+'rect')
            if el.get('data-shading-layer') is None]
     for x,y,address in ITEMS[canonical]:
@@ -138,8 +141,8 @@ def apply_one(path,canonical):
                    and float(r.get('width','0'))>100 for r in rects),(path,x,y)
         lx,ly=POSITIONS.get((canonical,address),(x,y-10))
         label(refs,lx,ly,'fig.'+address)
-    for index,(gx,gy) in enumerate(GROUP_POSITIONS.get(canonical,[]),1):
-        label(refs,gx,gy,'grp.'+str(index),'end')
+    for index,(gx,gy) in enumerate(GROUPS.get(canonical,[]),1):
+        label(refs,gx,gy-10,'grp.'+str(index))
     for x,y,address in ANNOTATIONS.get(canonical,[]):
         label(refs,x,y,'fig.'+address)
     path.write_text(E.tostring(root,encoding='unicode')+'\n')
