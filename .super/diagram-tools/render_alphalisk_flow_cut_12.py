@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 SOURCE=HERE/'render_alphalisk_ideation_cut_1.py'
 source=SOURCE.read_text();prefix=source[:source.index('# Preserve N2')]
-prefix=prefix.replace('alphalisk-ideation-cut-1.svg','alphalisk-flow-cut-12.svg').replace('Alphalisk — Ideation refinement cut','Alphalisk — Ideation, tasking &amp; CI approval').replace('Ideation is the revised area. R = row; C = column. Child references identify boxes inside a group.','Subtext names interaction roles or record types. Figure references sit outside the boxes.')
+prefix=prefix.replace('alphalisk-ideation-cut-1.svg','alphalisk-flow-cut-12.svg').replace('Alphalisk — Ideation refinement cut','Alphalisk workflow').replace('Ideation is the revised area. R = row; C = column. Child references identify boxes inside a group.','Subtext names interaction roles or record types. Figure references sit outside the boxes.')
 prefix=prefix.replace('C1 / USER','USER').replace('C2 / INSTANCES','INSTANCES').replace('C3 / RECORDS','RECORDS')
 prefix=prefix.replace("'USER · at","'1 / USER · at").replace("'INSTANCES · voice","'2 / INSTANCES · voice").replace("'RECORDS · persistent","'3 / RECORDS · persistent")
 prefix=prefix.replace('voice, ARCH, available fleet','front man, ARCH & fleet').replace('persistent project knowledge','project knowledge').replace('feedback and records','feedback & records')

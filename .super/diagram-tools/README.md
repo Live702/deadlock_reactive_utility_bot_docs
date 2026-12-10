@@ -68,7 +68,7 @@ N02 (`N02_all_current_diagrams.md`), immediately after Overview, collects only t
 
 The surface pass now also applies `CARD_PALETTES` to the six figures selected during N02 review: workspace, bot development loop, perception/diagnostics, reactive utility cycle, reconstruction evidence, and Valve brain tasks. It changes surface fills, family borders, existing badges and accent stripes only. The other reviewed figures retain their previous treatment. The evidence cylinder keeps its shape and receives the evidence-family tint. Repeating the pass is stable.
 
-Before-pass copies are `diagrams-original/*-before-palette-review.svg`. N02 shows those followed by the corresponding current SVGs. Its additional workspace label-fit candidate is generated from the colored current SVG and reduces only the five implementation/research role headings from 16 px to 14 px. It remains a separate review option; the chapter uses the color-only version.
+Before-pass copies are `diagrams-original/*-before-palette-review.svg`. They and the workspace label-fit candidate are preserved but are no longer shown in the current-only N02 gallery. The candidate is generated from the colored current SVG and reduces only five role headings from 16 px to 14 px; the chapter continues to use the color-only version.
 
 ### Floating item references
 
@@ -77,3 +77,5 @@ Before-pass copies are `diagrams-original/*-before-palette-review.svg`. N02 show
 The viewer adds CSS-generated gutter references to the fig.6 plain-text outline in both D04 and N02. Copy still returns the original tree, without the gutter labels. SVG chapter images and N02 use the same updated assets.
 
 All `GROUPS` markers use one placement: x at the group's left edge, baseline 10 px above its top edge. This matches Alphalisk. CLOSED SOURCE remains inside the native-host group. The managed-assemblies frame starts at y=390 and its first card at y=455 to reserve a clear marker/header gutter below the managed-heap description; connector paths stay fixed. Workspace labels live on the outer canvas with a coordinate transform so the nested viewport does not clip the top label. `POSITIONS` keeps voice-note and policy-perception item references clear of existing captions. USER requested a final check before the next push; these corrections are committed locally.
+
+The current N02 cut contains exactly the twelve current figures, once each, matching the chapter locations. Fig.2 is titled **Alphalisk workflow** in its SVG, chapter caption, Contents, naming metadata and generator. Keep these revisions local until USER’s final check authorizes pushing.

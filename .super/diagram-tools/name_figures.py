@@ -4,7 +4,7 @@ import json,re,xml.etree.ElementTree as E
 R=Path(__file__).resolve().parents[2]
 entries=[
 ('D02_alphalisk_and_fab.md','historical-workspace-team-map.svg','The Deadlock bot workspace'),
-('D02_alphalisk_and_fab.md','alphalisk-flow-cut-12.svg','Alphalisk ideation, approval and development'),
+('D02_alphalisk_and_fab.md','alphalisk-flow-cut-12.svg','Alphalisk workflow'),
 ('D02_alphalisk_and_fab.md','bot-behavior-refinement-flow.svg','The bot development and testing loop'),
 ('D03_how_our_code_reaches_the_game.md','historical-run183-containment-interfaces.svg','Process containment and game interfaces'),
 ('D04_perception_reactive_utility_and_meta.md','perception-inputs.svg','Perception and diagnostic inputs'),

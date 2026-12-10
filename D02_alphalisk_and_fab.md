@@ -77,7 +77,7 @@ These labels identify the project records that carry the work between people, in
 
 <span id="fig-2"></span>
 
-**fig.2 — Alphalisk ideation, approval and development**
+**fig.2 — Alphalisk workflow**
 
 [![Alphalisk development flow, based on N2’s diagram: dialogue, persistent knowledge, ARCH planning, chugs and developer review](diagrams/alphalisk-flow-cut-12.svg)](diagrams/alphalisk-flow-cut-12.svg)
 

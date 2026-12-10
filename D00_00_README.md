@@ -36,7 +36,7 @@ RM.prov.grounding: Existing project documentation, retained bot/code-r2 source a
 ## Figures
 
 - [fig.1 — The Deadlock bot workspace](D02_alphalisk_and_fab.md#fig-1)
-- [fig.2 — Alphalisk ideation, approval and development](D02_alphalisk_and_fab.md#fig-2)
+- [fig.2 — Alphalisk workflow](D02_alphalisk_and_fab.md#fig-2)
 - [fig.3 — The bot development and testing loop](D02_alphalisk_and_fab.md#fig-3)
 - [fig.4 — Process containment and game interfaces](D03_how_our_code_reaches_the_game.md#fig-4)
 - [fig.5 — Perception and diagnostic inputs](D04_perception_reactive_utility_and_meta.md#fig-5)
